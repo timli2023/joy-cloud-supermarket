@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -5,14 +6,36 @@ import { useState } from "react";
 export default function AdminPage() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function login(e: React.FormEvent) {
+  async function login(e: React.FormEvent) {
     e.preventDefault();
+    setLoading(true);
+    setMessage("");
 
-    if (password === "123456") {
-      setMessage("登录成功！");
-    } else {
-      setMessage("密码错误，请重新输入。");
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ password })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setMessage(data.error || "登录失败");
+        return;
+      }
+
+      setMessage("登录成功，正在进入后台...");
+
+      window.location.href = "/admin/dashboard";
+    } catch {
+      setMessage("网络错误，请稍后重试");
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -45,6 +68,7 @@ export default function AdminPage() {
           placeholder="请输入管理员密码"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          required
           style={{
             width: "100%",
             padding: "13px",
@@ -55,7 +79,7 @@ export default function AdminPage() {
           }}
         />
 
-        <button type="submit" style={{
+        <button type="submit" disabled={loading} style={{
           width: "100%",
           padding: "13px",
           marginTop: "18px",
@@ -65,7 +89,7 @@ export default function AdminPage() {
           borderRadius: "8px",
           cursor: "pointer"
         }}>
-          登录
+          {loading ? "登录中..." : "登录"}
         </button>
 
         <p style={{ textAlign: "center" }}>
