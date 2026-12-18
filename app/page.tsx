@@ -47,7 +47,7 @@ useEffect(() => {
   const [lang,setLang] = useState('中文');
   const [notice,setNotice] = useState('');
   const [customer,setCustomer] = useState({name:'',phone:'',address:''});
-  const filtered = useMemo(()=>products.filter(p=>(category==='全部商品'||p.category===category)&&(`${p.name} ${{p.name_en}}`).toLowerCase().includes(search.toLowerCase())),[category,search]);
+  const filtered = useMemo(()=>products.filter(p=>(category==='全部商品'||p.category===category)&&(`${p.name} ${p.name_en}`).toLowerCase().includes(search.toLowerCase())),[category,search]);
   const count = Object.values(cart).reduce((a,b)=>a+b,0);
   const subtotal = products.reduce((sum,p)=>sum+p.price*(cart[p.id]||0),0);
   const cartProducts = products.filter(p=>cart[p.id]);
@@ -68,7 +68,7 @@ useEffect(() => {
       <div className="category-row">{categories.map((c,i)=><button key={c} className={category===c?'active':''} onClick={()=>setCategory(c)}><span>{['🛍️','🥬','🥛','🍚','🍪','🧼'][i]}</span>{c}</button>)}</div>
      {loading ? (
   <div className="empty">正在加载商品，请稍候...</div>
-) : ( <div className="product-grid">{filtered.map(p=><article className="product-card" key={p.id}><div className="product-image"><span className="product-emoji">{p.emoji}</span>{p.tag&&<label>{p.tag}</label>}<button className="heart" aria-label="收藏"><Heart size={17}/></button></div><div className="product-info"><small>{p.category}</small><h3>{p.name}</h3><p>{p.en} · {p.unit}</p><div className="product-bottom"><strong>{money(p.price)}</strong><button onClick={()=>add(p.id)} aria-label="加入购物车"><Plus size={18}/></button></div></div></article>)}</div>
+) : ( <div className="product-grid">{filtered.map(p=><article className="product-card" key={p.id}><div className="product-image"><span className="product-emoji">{p.emoji}</span>{p.tag&&<label>{p.tag}</label>}<button className="heart" aria-label="收藏"><Heart size={17}/></button></div><div className="product-info"><small>{p.category}</small><h3>{p.name}</h3><p>{p.name_en} · {p.unit}</p><div className="product-bottom"><strong>{money(p.price)}</strong><button onClick={()=>add(p.id)} aria-label="加入购物车"><Plus size={18}/></button></div></div></article>)}</div>
       {filtered.length===0&&</div>
 {!loading && filtered.length===0&&<div className="empty">没有找到相关商品，请尝试其他关键词。</div>}
 )}
