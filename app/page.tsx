@@ -1,10 +1,18 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Search, ShoppingCart, Truck, Store, Plus, Minus, X, Menu, ChevronRight, MapPin, Clock, Languages, Heart, PackageCheck } from 'lucide-react';
 
-type Product = { id:number; name:string; en:string; category:string; price:number; unit:string; emoji:string; tag?:string };
-const products: Product[] = [
+type Product = {
+  id: number;
+  name: string;
+  name_en: string;
+  category: string;
+  price: number;
+  unit: string;
+  emoji: string;
+  tag?: string | null;
+};
   {id:1,name:'新鲜香蕉',en:'Fresh Bananas',category:'水果蔬菜',price:1.25,unit:'每公斤',emoji:'🍌',tag:'热销'},
   {id:2,name:'红苹果',en:'Red Apples',category:'水果蔬菜',price:1.80,unit:'每公斤',emoji:'🍎'},
   {id:3,name:'新鲜番茄',en:'Fresh Tomatoes',category:'水果蔬菜',price:0.75,unit:'每公斤',emoji:'🍅'},
@@ -25,6 +33,27 @@ const money = (n:number) => `${n.toFixed(2)} JOD`;
 
 export default function Home() {
   const [category,setCategory] = useState('全部商品');
+  const [products, setProducts] = useState<Product[]>([]);
+const [loading, setLoading] = useState(true);
+
+useEffect(() => {
+  async function loadProducts() {
+    try {
+      const res = await fetch("/api/products");
+      if (!res.ok) {
+        throw new Error("获取商品失败");
+      }
+      const data = await res.json();
+      setProducts(data);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  loadProducts();
+}, []);
   const [search,setSearch] = useState('');
   const [cart,setCart] = useState<Record<number,number>>({});
   const [cartOpen,setCartOpen] = useState(false);
@@ -33,7 +62,7 @@ export default function Home() {
   const [lang,setLang] = useState('中文');
   const [notice,setNotice] = useState('');
   const [customer,setCustomer] = useState({name:'',phone:'',address:''});
-  const filtered = useMemo(()=>products.filter(p=>(category==='全部商品'||p.category===category)&&(`${p.name} ${p.en}`).toLowerCase().includes(search.toLowerCase())),[category,search]);
+  const filtered = useMemo(()=>products.filter(p=>(category==='全部商品'||p.category===category)&&(`${p.name} ${{p.name_en}}`).toLowerCase().includes(search.toLowerCase())),[category,search]);
   const count = Object.values(cart).reduce((a,b)=>a+b,0);
   const subtotal = products.reduce((sum,p)=>sum+p.price*(cart[p.id]||0),0);
   const cartProducts = products.filter(p=>cart[p.id]);
@@ -52,8 +81,12 @@ export default function Home() {
     <section className="service-strip" id="service"><div><Truck/><b>送货上门</b><small>下单后安排配送</small></div><div><Store/><b>到店自取</b><small>提前下单，方便取货</small></div><div><MapPin/><b>服务安曼</b><small>配送范围以实际确认为准</small></div><div><Clock/><b>轻松购物</b><small>随时浏览，方便下单</small></div></section>
     <section className="products-section" id="products"><div className="section-heading"><div><div className="eyebrow">SHOP BY CATEGORY</div><h2>发现每日好物</h2><p>为每一个家庭，挑选新鲜与品质。</p></div><a href="#products" onClick={()=>setCategory('全部商品')}>浏览全部商品 <ChevronRight size={16}/></a></div>
       <div className="category-row">{categories.map((c,i)=><button key={c} className={category===c?'active':''} onClick={()=>setCategory(c)}><span>{['🛍️','🥬','🥛','🍚','🍪','🧼'][i]}</span>{c}</button>)}</div>
-      <div className="product-grid">{filtered.map(p=><article className="product-card" key={p.id}><div className="product-image"><span className="product-emoji">{p.emoji}</span>{p.tag&&<label>{p.tag}</label>}<button className="heart" aria-label="收藏"><Heart size={17}/></button></div><div className="product-info"><small>{p.category}</small><h3>{p.name}</h3><p>{p.en} · {p.unit}</p><div className="product-bottom"><strong>{money(p.price)}</strong><button onClick={()=>add(p.id)} aria-label="加入购物车"><Plus size={18}/></button></div></div></article>)}</div>
-      {filtered.length===0&&<div className="empty">没有找到相关商品，请尝试其他关键词。</div>}
+     {loading ? (
+  <div className="empty">正在加载商品，请稍候...</div>
+) : ( <div className="product-grid">{filtered.map(p=><article className="product-card" key={p.id}><div className="product-image"><span className="product-emoji">{p.emoji}</span>{p.tag&&<label>{p.tag}</label>}<button className="heart" aria-label="收藏"><Heart size={17}/></button></div><div className="product-info"><small>{p.category}</small><h3>{p.name}</h3><p>{p.en} · {p.unit}</p><div className="product-bottom"><strong>{money(p.price)}</strong><button onClick={()=>add(p.id)} aria-label="加入购物车"><Plus size={18}/></button></div></div></article>)}</div>
+      {filtered.length===0&&</div>
+{!loading && filtered.length===0&&<div className="empty">没有找到相关商品，请尝试其他关键词。</div>}
+)}
     </section>
     <footer><div className="footer-brand"><div className="brandmark">喜</div><div><strong>喜乐点云上超市</strong><small>JOY CLOUD SUPERMARKET</small></div></div><p>新鲜好物 · 轻松购物 · 喜乐每一天</p><small>© 2026 JOY CLOUD SUPERMARKET · Amman, Jordan</small></footer>
     {cartOpen&&<div className="overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setCartOpen(false)}}><aside className="drawer"><div className="drawer-head"><div><h2>我的购物车</h2><small>{count} 件商品</small></div><button onClick={()=>setCartOpen(false)}><X/></button></div>{cartProducts.length===0?<div className="empty cart-empty">🛒<p>购物车还是空的</p><button className="primary" onClick={()=>setCartOpen(false)}>继续购物</button></div>:<><div className="cart-list">{cartProducts.map(p=><div className="cart-item" key={p.id}><div className="mini-emoji">{p.emoji}</div><div className="cart-desc"><b>{p.name}</b><small>{money(p.price)} / {p.unit}</small><strong>{money(p.price*cart[p.id])}</strong></div><div className="qty"><button onClick={()=>change(p.id,-1)}><Minus size={14}/></button><b>{cart[p.id]}</b><button onClick={()=>change(p.id,1)}><Plus size={14}/></button></div></div>)}</div><div className="cart-total"><div><span>商品小计</span><b>{money(subtotal)}</b></div><small>配送费用（如适用）将在确认订单时确定。</small><button className="primary full" onClick={()=>setCheckout(true)}>去结算 <ChevronRight size={17}/></button></div></>}</aside></div>}
