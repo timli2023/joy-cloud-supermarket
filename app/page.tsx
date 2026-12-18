@@ -13,21 +13,6 @@ type Product = {
   emoji: string;
   tag?: string | null;
 };
-  {id:1,name:'新鲜香蕉',en:'Fresh Bananas',category:'水果蔬菜',price:1.25,unit:'每公斤',emoji:'🍌',tag:'热销'},
-  {id:2,name:'红苹果',en:'Red Apples',category:'水果蔬菜',price:1.80,unit:'每公斤',emoji:'🍎'},
-  {id:3,name:'新鲜番茄',en:'Fresh Tomatoes',category:'水果蔬菜',price:0.75,unit:'每公斤',emoji:'🍅'},
-  {id:4,name:'黄瓜',en:'Cucumbers',category:'水果蔬菜',price:0.60,unit:'每公斤',emoji:'🥒'},
-  {id:5,name:'全脂牛奶',en:'Full Fat Milk',category:'乳制品',price:1.10,unit:'1升',emoji:'🥛',tag:'精选'},
-  {id:6,name:'原味酸奶',en:'Plain Yogurt',category:'乳制品',price:0.85,unit:'500克',emoji:'🥣'},
-  {id:7,name:'鸡蛋',en:'Fresh Eggs',category:'乳制品',price:2.20,unit:'托/30个',emoji:'🥚'},
-  {id:8,name:'巴斯马蒂大米',en:'Basmati Rice',category:'粮油食品',price:4.50,unit:'5公斤',emoji:'🍚'},
-  {id:9,name:'橄榄油',en:'Olive Oil',category:'粮油食品',price:6.90,unit:'1升',emoji:'🫒'},
-  {id:10,name:'意大利面',en:'Pasta',category:'粮油食品',price:0.95,unit:'500克',emoji:'🍝'},
-  {id:11,name:'薯片',en:'Potato Chips',category:'零食饮料',price:0.65,unit:'包',emoji:'🍟'},
-  {id:12,name:'橙汁',en:'Orange Juice',category:'零食饮料',price:1.50,unit:'1升',emoji:'🧃'},
-  {id:13,name:'洗衣液',en:'Laundry Detergent',category:'日用品',price:3.75,unit:'瓶',emoji:'🧴'},
-  {id:14,name:'纸巾',en:'Tissues',category:'日用品',price:1.20,unit:'包',emoji:'🧻'},
-];
 const categories = ['全部商品','水果蔬菜','乳制品','粮油食品','零食饮料','日用品'];
 const money = (n:number) => `${n.toFixed(2)} JOD`;
 
