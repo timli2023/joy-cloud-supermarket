@@ -66,11 +66,38 @@ useEffect(() => {
     <section className="service-strip" id="service"><div><Truck/><b>送货上门</b><small>下单后安排配送</small></div><div><Store/><b>到店自取</b><small>提前下单，方便取货</small></div><div><MapPin/><b>服务安曼</b><small>配送范围以实际确认为准</small></div><div><Clock/><b>轻松购物</b><small>随时浏览，方便下单</small></div></section>
     <section className="products-section" id="products"><div className="section-heading"><div><div className="eyebrow">SHOP BY CATEGORY</div><h2>发现每日好物</h2><p>为每一个家庭，挑选新鲜与品质。</p></div><a href="#products" onClick={()=>setCategory('全部商品')}>浏览全部商品 <ChevronRight size={16}/></a></div>
       <div className="category-row">{categories.map((c,i)=><button key={c} className={category===c?'active':''} onClick={()=>setCategory(c)}><span>{['🛍️','🥬','🥛','🍚','🍪','🧼'][i]}</span>{c}</button>)}</div>
-     {loading ? (
+   {loading ? (
   <div className="empty">正在加载商品，请稍候...</div>
-) : ( <div className="product-grid">{filtered.map(p=><article className="product-card" key={p.id}><div className="product-image"><span className="product-emoji">{p.emoji}</span>{p.tag&&<label>{p.tag}</label>}<button className="heart" aria-label="收藏"><Heart size={17}/></button></div><div className="product-info"><small>{p.category}</small><h3>{p.name}</h3><p>{p.name_en} · {p.unit}</p><div className="product-bottom"><strong>{money(p.price)}</strong><button onClick={()=>add(p.id)} aria-label="加入购物车"><Plus size={18}/></button></div></div></article>)}</div>
-      {filtered.length===0&&</div>
-{!loading && filtered.length===0&&<div className="empty">没有找到相关商品，请尝试其他关键词。</div>}
+) : (
+  <>
+    <div className="product-grid">
+      {filtered.map(p => (
+        <article className="product-card" key={p.id}>
+          <div className="product-image">
+            <span className="product-emoji">{p.emoji}</span>
+            {p.tag && <label>{p.tag}</label>}
+            <button className="heart" aria-label="收藏">
+              <Heart size={17}/>
+            </button>
+          </div>
+          <div className="product-info">
+            <small>{p.category}</small>
+            <h3>{p.name}</h3>
+            <p>{p.name_en} · {p.unit}</p>
+            <div className="product-bottom">
+              <strong>{money(p.price)}</strong>
+              <button onClick={() => add(p.id)} aria-label="加入购物车">
+                <Plus size={18}/>
+              </button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    {filtered.length === 0 && (
+      <div className="empty">没有找到相关商品，请尝试其他关键词。</div>
+    )}
+  </>
 )}
     </section>
     <footer><div className="footer-brand"><div className="brandmark">喜</div><div><strong>喜乐点云上超市</strong><small>JOY CLOUD SUPERMARKET</small></div></div><p>新鲜好物 · 轻松购物 · 喜乐每一天</p><small>© 2026 JOY CLOUD SUPERMARKET · Amman, Jordan</small></footer>
