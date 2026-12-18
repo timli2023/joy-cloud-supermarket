@@ -1,0 +1,233 @@
+
+"use client";
+
+import { useEffect, useState } from "react";
+
+type Product = {
+  id: number;
+  name: string;
+  name_en: string;
+  category: string;
+  price: number;
+  unit: string;
+  emoji: string;
+  tag?: string | null;
+  stock_quantity: number;
+  is_active: boolean;
+};
+
+export default function ProductManager() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [message, setMessage] = useState("");
+  const [savingId, setSavingId] = useState<number | null>(null);
+
+  async function loadProducts() {
+    try {
+      const res = await fetch("/api/admin/products");
+      const data = await res.json();
+
+      if (!res.ok) {
+        setMessage(data.error || "读取商品失败");
+        return;
+      }
+
+      setProducts(data);
+    } catch {
+      setMessage("网络错误，无法读取商品");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadProducts();
+  }, []);
+
+  function updateProduct(
+    id: number,
+    field: "name" | "price" | "stock_quantity",
+    value: string
+  ) {
+    setProducts(current =>
+      current.map(p =>
+        p.id === id
+          ? {
+              ...p,
+              [field]: field === "name" ? value : Number(value)
+            }
+          : p
+      )
+    );
+  }
+
+  async function saveProduct(product: Product) {
+    setSavingId(product.id);
+    setMessage("");
+
+    try {
+      const res = await fetch("/api/admin/products", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          stock_quantity: product.stock_quantity
+        })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setMessage(data.error || "保存失败");
+        return;
+      }
+
+      setMessage(`商品「${product.name}」保存成功！`);
+      await loadProducts();
+    } catch {
+      setMessage("网络错误，保存失败");
+    } finally {
+      setSavingId(null);
+    }
+  }
+
+  async function toggleProduct(product: Product) {
+    const res = await fetch("/api/admin/products", {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        id: product.id,
+        is_active: !product.is_active
+      })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      setMessage(data.error || "修改商品状态失败");
+      return;
+    }
+
+    setMessage("商品状态修改成功！");
+    await loadProducts();
+  }
+
+  if (loading) {
+    return <p>正在加载商品...</p>;
+  }
+
+  return (
+    <section style={{ marginTop: "25px" }}>
+      <h2>商品管理</h2>
+
+      <p>商品总数：{products.length}</p>
+
+      {message && (
+        <p style={{ padding: "10px", background: "#e8f5e9" }}>
+          {message}
+        </p>
+      )}
+
+      {products.map(product => (
+        <div
+          key={product.id}
+          style={{
+            background: "white",
+            padding: "18px",
+            marginBottom: "15px",
+            borderRadius: "12px",
+            border: "1px solid #eee"
+          }}
+        >
+          <h3>
+            {product.emoji} 商品编号：{product.id}
+          </h3>
+
+          <p>分类：{product.category}</p>
+
+          <label>商品名称</label>
+          <input
+            value={product.name}
+            onChange={e =>
+              updateProduct(product.id, "name", e.target.value)
+            }
+            style={inputStyle}
+          />
+
+          <label>价格（JOD）</label>
+          <input
+            type="number"
+            min="0"
+            step="0.01"
+            value={product.price}
+            onChange={e =>
+              updateProduct(product.id, "price", e.target.value)
+            }
+            style={inputStyle}
+          />
+
+          <label>库存数量</label>
+          <input
+            type="number"
+            min="0"
+            step="1"
+            value={product.stock_quantity ?? 0}
+            onChange={e =>
+              updateProduct(product.id, "stock_quantity", e.target.value)
+            }
+            style={inputStyle}
+          />
+
+          <p>
+            状态：{product.is_active ? "已上架" : "已下架"}
+          </p>
+
+          <button
+            onClick={() => saveProduct(product)}
+            disabled={savingId === product.id}
+            style={buttonStyle}
+          >
+            {savingId === product.id ? "保存中..." : "保存修改"}
+          </button>
+
+          <button
+            onClick={() => toggleProduct(product)}
+            style={{
+              ...buttonStyle,
+              background: product.is_active ? "#b45309" : "#176b45",
+              marginLeft: "10px"
+            }}
+          >
+            {product.is_active ? "下架商品" : "重新上架"}
+          </button>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+const inputStyle = {
+  display: "block",
+  width: "100%",
+  padding: "10px",
+  marginTop: "6px",
+  marginBottom: "14px",
+  boxSizing: "border-box" as const,
+  border: "1px solid #ddd",
+  borderRadius: "6px"
+};
+
+const buttonStyle = {
+  padding: "10px 16px",
+  background: "#176b45",
+  color: "white",
+  border: "none",
+  borderRadius: "6px",
+  cursor: "pointer"
+};
