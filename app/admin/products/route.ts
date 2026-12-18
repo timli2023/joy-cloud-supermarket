@@ -21,14 +21,23 @@ export async function GET(req: NextRequest) {
       .select("*")
       .order("id", { ascending: true });
 
-    if (error) {
-      console.error("Admin products error:", error);
+   if (error) {
+  console.error("Admin products error:", {
+    message: error.message,
+    code: error.code,
+    details: error.details,
+    hint: error.hint
+  });
 
-      return NextResponse.json(
-        { error: "读取商品失败" },
-        { status: 500 }
-      );
-    }
+  return NextResponse.json(
+    {
+      error: "读取商品失败",
+      details: error.message,
+      code: error.code
+    },
+    { status: 500 }
+  );
+}
 
     return NextResponse.json(data ?? []);
   } catch (error) {
