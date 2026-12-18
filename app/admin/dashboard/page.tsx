@@ -2,6 +2,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { COOKIE_NAME, verifyAdminToken } from "@/lib/admin-auth";
+import ProductManager from "./ProductManager";
 
 export const dynamic = "force-dynamic";
 
@@ -31,8 +32,9 @@ export default async function DashboardPage() {
       }}>
         <h3>欢迎进入管理后台</h3>
         <p>管理员登录验证成功。</p>
-        <p>商品管理功能即将接入。</p>
       </div>
+
+      <ProductManager />
     </main>
   );
 }
