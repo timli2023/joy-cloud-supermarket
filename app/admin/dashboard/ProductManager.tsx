@@ -33,6 +33,7 @@ const [newProduct, setNewProduct] = useState({
 });
 
 const [adding, setAdding] = useState(false);
+  const [uploadingId, setUploadingId] = useState<number | null>(null);
  async function loadProducts() {
   try {
     const res = await fetch("/api/admin/products");
