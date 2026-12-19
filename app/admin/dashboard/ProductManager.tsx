@@ -14,6 +14,7 @@ type Product = {
   tag?: string | null;
   stock_quantity: number;
   is_active: boolean;
+image_url?: string | null;
 };
 
 export default function ProductManager() {
