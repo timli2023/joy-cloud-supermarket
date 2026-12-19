@@ -51,6 +51,60 @@ const [adding, setAdding] = useState(false);
     setLoading(false);
   }
 }
+  async function uploadProductImage(
+  productId: number,
+  file: File
+) {
+  try {
+    setUploadingId(productId);
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const uploadRes = await fetch(
+      "/api/admin/products/upload",
+      {
+        method: "POST",
+        body: formData
+      }
+    );
+
+    const uploadData = await uploadRes.json();
+
+    if (!uploadRes.ok) {
+      setMessage(uploadData.error || "图片上传失败");
+      return;
+    }
+
+    const updateRes = await fetch(
+      "/api/admin/products",
+      {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          id: productId,
+          image_url: uploadData.image_url
+        })
+      }
+    );
+
+    const updateData = await updateRes.json();
+
+    if (!updateRes.ok) {
+      setMessage(updateData.error || "保存图片地址失败");
+      return;
+    }
+
+    setMessage("商品图片上传成功！");
+    await loadProducts();
+  } catch {
+    setMessage("图片上传时发生网络错误");
+  } finally {
+    setUploadingId(null);
+  }
+}
 async function addProduct() {
   if (!newProduct.name.trim() || !newProduct.category) {
     setMessage("请填写商品名称和分类");
