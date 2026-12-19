@@ -81,9 +81,7 @@ useEffect(() => {
             {p.tag && <label>{p.tag}</label>}
             <button className="heart" aria-label="收藏">
               <Heart size={17}/>
-            </button>
-          </div>
-         
+            </button>         
 <div className="product-image">
   {p.image_url ? (
     <img
@@ -100,7 +98,6 @@ useEffect(() => {
   <button className="heart" aria-label="收藏">
     <Heart size={17}/>
   </button>
-</div>
 
           </div>
         </article>
