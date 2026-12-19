@@ -431,8 +431,10 @@ async function addProduct() {
     marginTop: "10px",
     marginBottom: "10px"
   }}
-  onChange={e => {
-    const file = e.target.files?.[0];
+ onChange={e => {
+  const file = e.target.files?.[0];
+
+  alert(file ? "已选中图片：" + file.name : "没有选中图片");
    if (file) {
   setMessage("已经选择图片：" + file.name);
   uploadProductImage(product.id, file);
