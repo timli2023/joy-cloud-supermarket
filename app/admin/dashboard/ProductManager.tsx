@@ -433,9 +433,10 @@ async function addProduct() {
   }}
   onChange={e => {
     const file = e.target.files?.[0];
-    if (file) {
-      uploadProductImage(product.id, file);
-    }
+   if (file) {
+  setMessage("已经选择图片：" + file.name);
+  uploadProductImage(product.id, file);
+}
     e.currentTarget.value = "";
   }}
 />
