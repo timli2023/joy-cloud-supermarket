@@ -423,6 +423,7 @@ async function addProduct() {
           <p>
             状态：{product.is_active ? "已上架" : "已下架"}
           </p>
+
 <input
   type="file"
   accept="image/jpeg,image/png,image/webp"
@@ -431,16 +432,14 @@ async function addProduct() {
     marginTop: "10px",
     marginBottom: "10px"
   }}
- onChange={e => {
-  const file = e.target.files?.[0];
+  onChange={e => {
+    const file = e.target.files?.[0];
 
-  alert(file ? "已选中图片：" + file.name : "没有选中图片");
-   if (file) {
-  setMessage("已经选择图片：" + file.name);
- alert("准备开始上传");
-uploadProductImage(product.id, file);
-     uploadProductImage(product.id, file);
-}
+    if (file) {
+      setMessage("已经选择图片：" + file.name);
+      uploadProductImage(product.id, file);
+    }
+
     e.currentTarget.value = "";
   }}
 />
