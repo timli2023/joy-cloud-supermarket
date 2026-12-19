@@ -21,7 +21,17 @@ export default function ProductManager() {
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [savingId, setSavingId] = useState<number | null>(null);
+const [newProduct, setNewProduct] = useState({
+  name: "",
+  name_en: "",
+  category: "",
+  price: "0",
+  unit: "个",
+  emoji: "🛒",
+  stock_quantity: "0"
+});
 
+const [adding, setAdding] = useState(false);
   async function loadProducts() {
     try {
       const res = await fetch("/api/admin/products");
