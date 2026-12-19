@@ -80,7 +80,19 @@ export async function PATCH(req: NextRequest) {
     if (body.name_en !== undefined) {
       updates.name_en = String(body.name_en).trim();
     }
+if (body.image_url !== undefined) {
+  if (
+    typeof body.image_url !== "string" ||
+    body.image_url.length > 2000
+  ) {
+    return NextResponse.json(
+      { error: "商品图片地址不正确" },
+      { status: 400 }
+    );
+  }
 
+  updates.image_url = body.image_url.trim();
+}
     if (body.price !== undefined) {
       const price = Number(body.price);
       if (!Number.isFinite(price) || price < 0) {
