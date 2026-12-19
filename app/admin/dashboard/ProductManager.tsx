@@ -248,6 +248,15 @@ async function addProduct() {
           {message}
         </p>
       )}
+      {uploadingId !== null && (
+  <p style={{
+    padding: "10px",
+    background: "#fff3cd",
+    color: "#856404"
+  }}>
+    正在上传商品图片，请稍候...
+  </p>
+)}
 <div style={{
   background: "white",
   padding: "20px",
