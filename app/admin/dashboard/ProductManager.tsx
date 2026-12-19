@@ -354,9 +354,54 @@ async function addProduct() {
             border: "1px solid #eee"
           }}
         >
-          <h3>
-            {product.emoji} 商品编号：{product.id}
-          </h3>
+         <h3>
+  {product.emoji} 商品编号：{product.id}
+</h3>
+
+{product.image_url ? (
+  <img
+    src={product.image_url}
+    alt={product.name}
+    style={{
+      width: "120px",
+      height: "120px",
+      objectFit: "cover",
+      borderRadius: "10px",
+      display: "block",
+      marginBottom: "10px"
+    }}
+  />
+) : (
+  <p style={{ color: "#999" }}>暂未上传商品图片</p>
+)}
+
+<label
+  style={{
+    display: "inline-block",
+    padding: "9px 15px",
+    background: "#16a34a",
+    color: "white",
+    borderRadius: "8px",
+    cursor: "pointer",
+    marginBottom: "15px"
+  }}
+>
+  {uploadingId === product.id ? "正在上传..." : "上传商品图片"}
+
+  <input
+    type="file"
+    accept="image/jpeg,image/png,image/webp"
+    disabled={uploadingId === product.id}
+    style={{ display: "none" }}
+    onChange={e => {
+      const file = e.target.files?.[0];
+      if (file) {
+        uploadProductImage(product.id, file);
+      }
+      e.currentTarget.value = "";
+    }}
+  />
+</label>
 
           <p>分类：{product.category}</p>
 
