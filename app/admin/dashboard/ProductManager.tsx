@@ -394,27 +394,11 @@ async function addProduct() {
 />
 
 <button
+  type="button"
   onClick={() => saveProduct(product)}
   disabled={savingId === product.id}
   style={buttonStyle}
-><button
-  type="button"
-  onClick={() => {
-    setSelectedProductId(product.id);
-    fileInputRef.current?.click();
-  }}
-  style={{
-    padding: "9px 15px",
-    background: "#16a34a",
-    color: "white",
-    border: "none",
-    borderRadius: "8px",
-    cursor: "pointer",
-    marginTop: "10px"
-  }}
 >
-  上传商品图片
-</button>
   {savingId === product.id ? "保存中..." : "保存修改"}
 </button>
           <p>分类：{product.category}</p>
