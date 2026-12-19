@@ -41,7 +41,54 @@ const [adding, setAdding] = useState(false);
         setMessage(data.error || "读取商品失败");
         return;
       }
+async function addProduct() {
+  if (!newProduct.name.trim() || !newProduct.category) {
+    setMessage("请填写商品名称和分类");
+    return;
+  }
 
+  setAdding(true);
+  setMessage("");
+
+  try {
+    const res = await fetch("/api/admin/products", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        ...newProduct,
+        price: Number(newProduct.price),
+        stock_quantity: Number(newProduct.stock_quantity)
+      })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      setMessage(data.error || "新增商品失败");
+      return;
+    }
+
+    setMessage("新商品添加成功！");
+
+    setNewProduct({
+      name: "",
+      name_en: "",
+      category: "",
+      price: "0",
+      unit: "个",
+      emoji: "🛒",
+      stock_quantity: "0"
+    });
+
+    await loadProducts();
+  } catch {
+    setMessage("网络错误，新增商品失败");
+  } finally {
+    setAdding(false);
+  }
+}
       setProducts(data);
     } catch {
       setMessage("网络错误，无法读取商品");
