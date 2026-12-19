@@ -190,7 +190,103 @@ async function addProduct() {
           {message}
         </p>
       )}
+<div style={{
+  background: "white",
+  padding: "20px",
+  marginBottom: "25px",
+  borderRadius: "12px",
+  border: "1px solid #ddd"
+}}>
+  <h3>➕ 新增商品</h3>
 
+  <label>商品名称（中文）</label>
+  <input
+    style={inputStyle}
+    value={newProduct.name}
+    onChange={e => setNewProduct({
+      ...newProduct,
+      name: e.target.value
+    })}
+    placeholder="例如：新鲜牛奶"
+  />
+
+  <label>商品名称（英文）</label>
+  <input
+    style={inputStyle}
+    value={newProduct.name_en}
+    onChange={e => setNewProduct({
+      ...newProduct,
+      name_en: e.target.value
+    })}
+    placeholder="例如：Fresh Milk"
+  />
+
+  <label>商品分类</label>
+  <input
+    style={inputStyle}
+    value={newProduct.category}
+    onChange={e => setNewProduct({
+      ...newProduct,
+      category: e.target.value
+    })}
+    placeholder="例如：食品、饮料、水果"
+  />
+
+  <label>价格（JOD）</label>
+  <input
+    type="number"
+    min="0"
+    step="0.01"
+    style={inputStyle}
+    value={newProduct.price}
+    onChange={e => setNewProduct({
+      ...newProduct,
+      price: e.target.value
+    })}
+  />
+
+  <label>单位</label>
+  <input
+    style={inputStyle}
+    value={newProduct.unit}
+    onChange={e => setNewProduct({
+      ...newProduct,
+      unit: e.target.value
+    })}
+    placeholder="个、瓶、公斤"
+  />
+
+  <label>商品图标（Emoji）</label>
+  <input
+    style={inputStyle}
+    value={newProduct.emoji}
+    onChange={e => setNewProduct({
+      ...newProduct,
+      emoji: e.target.value
+    })}
+  />
+
+  <label>库存数量</label>
+  <input
+    type="number"
+    min="0"
+    step="1"
+    style={inputStyle}
+    value={newProduct.stock_quantity}
+    onChange={e => setNewProduct({
+      ...newProduct,
+      stock_quantity: e.target.value
+    })}
+  />
+
+  <button
+    onClick={addProduct}
+    disabled={adding}
+    style={buttonStyle}
+  >
+    {adding ? "添加中..." : "添加商品"}
+  </button>
+</div>
       {products.map(product => (
         <div
           key={product.id}
