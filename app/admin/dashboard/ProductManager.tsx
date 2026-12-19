@@ -377,34 +377,24 @@ async function addProduct() {
   <p style={{ color: "#999" }}>暂未上传商品图片</p>
 )}
 
-<label
+<button
+  type="button"
+  onClick={() => {
+    setSelectedProductId(product.id);
+    fileInputRef.current?.click();
+  }}
   style={{
-    display: "inline-block",
     padding: "9px 15px",
     background: "#16a34a",
     color: "white",
+    border: "none",
     borderRadius: "8px",
     cursor: "pointer",
     marginBottom: "15px"
   }}
 >
   {uploadingId === product.id ? "正在上传..." : "上传商品图片"}
-
-  <input
-    type="file"
-    accept="image/jpeg,image/png,image/webp"
-    disabled={uploadingId === product.id}
-    style={{ display: "none" }}
-    onChange={e => {
-      const file = e.target.files?.[0];
-      if (file) {
-        uploadProductImage(product.id, file);
-      }
-      e.currentTarget.value = "";
-    }}
-  />
-</label>
-
+</button>
           <p>分类：{product.category}</p>
 
           <label>商品名称</label>
