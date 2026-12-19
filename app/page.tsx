@@ -81,28 +81,45 @@ useEffect(() => {
             {p.tag && <label>{p.tag}</label>}
             <button className="heart" aria-label="收藏">
               <Heart size={17}/>
-            </button>         
-<div className="product-image">
-  {p.image_url ? (
-    <img
-      src={p.image_url}
-      alt={p.name}
-      className="product-photo"
-    />
-  ) : (
-    <span className="product-emoji">{p.emoji}</span>
-  )}
+           <div className="product-grid">
+  {filtered.map(p => (
+    <article className="product-card" key={p.id}>
+      <div className="product-image">
+        {p.image_url ? (
+          <img
+            src={p.image_url}
+            alt={p.name}
+            className="product-photo"
+          />
+        ) : (
+          <span className="product-emoji">{p.emoji}</span>
+        )}
 
-  {p.tag && <label>{p.tag}</label>}
+        {p.tag && <label>{p.tag}</label>}
 
-  <button className="heart" aria-label="收藏">
-    <Heart size={17}/>
-  </button>
+        <button className="heart" aria-label="收藏">
+          <Heart size={17}/>
+        </button>
+      </div>
 
-          </div>
-        </article>
-      ))}
-    </div>
+      <div className="product-info">
+        <small>{p.category}</small>
+        <h3>{p.name}</h3>
+        <p>{p.name_en} · {p.unit}</p>
+
+        <div className="product-bottom">
+          <strong>{money(p.price)}</strong>
+          <button
+            onClick={() => add(p.id)}
+            aria-label="加入购物车"
+          >
+            <Plus size={18}/>
+          </button>
+        </div>
+      </div>
+    </article>
+  ))}
+</div>
     {filtered.length === 0 && (
       <div className="empty">没有找到相关商品，请尝试其他关键词。</div>
     )}
