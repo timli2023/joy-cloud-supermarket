@@ -437,7 +437,9 @@ async function addProduct() {
   alert(file ? "已选中图片：" + file.name : "没有选中图片");
    if (file) {
   setMessage("已经选择图片：" + file.name);
-  uploadProductImage(product.id, file);
+ alert("准备开始上传");
+uploadProductImage(product.id, file);
+     uploadProductImage(product.id, file);
 }
     e.currentTarget.value = "";
   }}
