@@ -32,15 +32,23 @@ const [newProduct, setNewProduct] = useState({
 });
 
 const [adding, setAdding] = useState(false);
-  async function loadProducts() {
-    try {
-      const res = await fetch("/api/admin/products");
-      const data = await res.json();
+ async function loadProducts() {
+  try {
+    const res = await fetch("/api/admin/products");
+    const data = await res.json();
 
-      if (!res.ok) {
-        setMessage(data.error || "读取商品失败");
-        return;
-      }
+    if (!res.ok) {
+      setMessage(data.error || "读取商品失败");
+      return;
+    }
+
+    setProducts(data);
+  } catch {
+    setMessage("网络错误，无法读取商品");
+  } finally {
+    setLoading(false);
+  }
+}
 async function addProduct() {
   if (!newProduct.name.trim() || !newProduct.category) {
     setMessage("请填写商品名称和分类");
