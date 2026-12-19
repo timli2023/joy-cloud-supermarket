@@ -392,15 +392,6 @@ async function addProduct() {
     e.currentTarget.value = "";
   }}
 />
-
-<button
-  type="button"
-  onClick={() => saveProduct(product)}
-  disabled={savingId === product.id}
-  style={buttonStyle}
->
-  {savingId === product.id ? "保存中..." : "保存修改"}
-</button>
           <p>分类：{product.category}</p>
 
           <label>商品名称</label>
