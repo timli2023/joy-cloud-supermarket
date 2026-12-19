@@ -456,14 +456,17 @@ async function addProduct() {
             状态：{product.is_active ? "已上架" : "已下架"}
           </p>
 <input
-  ref={fileInputRef}
   type="file"
   accept="image/jpeg,image/png,image/webp"
-  style={{ display: "none" }}
+  style={{
+    display: "block",
+    marginTop: "10px",
+    marginBottom: "10px"
+  }}
   onChange={e => {
     const file = e.target.files?.[0];
-    if (file && selectedProductId !== null) {
-      uploadProductImage(selectedProductId, file);
+    if (file) {
+      uploadProductImage(product.id, file);
     }
     e.currentTarget.value = "";
   }}
