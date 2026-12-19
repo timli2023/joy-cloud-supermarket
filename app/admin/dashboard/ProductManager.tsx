@@ -438,23 +438,22 @@ async function addProduct() {
           <p>
             状态：{product.is_active ? "已上架" : "已下架"}
           </p>
-
-          <button
-            <input
+<input
   ref={fileInputRef}
   type="file"
   accept="image/jpeg,image/png,image/webp"
   style={{ display: "none" }}
   onChange={e => {
     const file = e.target.files?.[0];
-
     if (file && selectedProductId !== null) {
       uploadProductImage(selectedProductId, file);
     }
-
     e.currentTarget.value = "";
   }}
 />
+
+<button
+
             onClick={() => saveProduct(product)}
             disabled={savingId === product.id}
             style={buttonStyle}
