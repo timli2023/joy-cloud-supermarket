@@ -147,3 +147,76 @@ export async function PATCH(req: NextRequest) {
     );
   }
 }
+export async function POST(req: NextRequest) {
+  try {
+    const token = req.cookies.get(COOKIE_NAME)?.value;
+
+    if (!verifyAdminToken(token)) {
+      return NextResponse.json(
+        { error: "请先登录管理员账号" },
+        { status: 401 }
+      );
+    }
+
+    const body = await req.json();
+
+    if (!body.name || !body.category) {
+      return NextResponse.json(
+        { error: "商品名称和分类不能为空" },
+        { status: 400 }
+      );
+    }
+
+    const price = Number(body.price ?? 0);
+    const stock = Number(body.stock_quantity ?? 0);
+
+    if (!Number.isFinite(price) || price < 0) {
+      return NextResponse.json(
+        { error: "商品价格不正确" },
+        { status: 400 }
+      );
+    }
+
+    if (!Number.isInteger(stock) || stock < 0) {
+      return NextResponse.json(
+        { error: "库存数量不正确" },
+        { status: 400 }
+      );
+    }
+
+    const { data, error } = await supabaseAdmin
+      .from("products")
+      .insert({
+        name: String(body.name).trim(),
+        name_en: String(body.name_en ?? "").trim(),
+        category: String(body.category).trim(),
+        price,
+        unit: String(body.unit ?? "个").trim(),
+        emoji: String(body.emoji ?? "🛒"),
+        tag: String(body.tag ?? "").trim(),
+        stock_quantity: stock,
+        is_active: true
+      })
+      .select()
+      .single();
+
+    if (error) {
+      console.error("Add product error:", error);
+      return NextResponse.json(
+        { error: "新增商品失败", details: error.message },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      product: data
+    });
+  } catch (error) {
+    console.error(error);
+    return NextResponse.json(
+      { error: "服务器发生错误" },
+      { status: 500 }
+    );
+  }
+}
