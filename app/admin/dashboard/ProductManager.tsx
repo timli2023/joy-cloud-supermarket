@@ -376,25 +376,6 @@ async function addProduct() {
 ) : (
   <p style={{ color: "#999" }}>暂未上传商品图片</p>
 )}
-
-<input
-  type="file"
-  accept="image/jpeg,image/png,image/webp"
-  style={{
-    display: "block",
-    marginTop: "10px",
-    marginBottom: "10px"
-  }}
-  onChange={e => {
-    const file = e.target.files?.[0];
-
-    if (file) {
-      uploadProductImage(product.id, file);
-    }
-
-    e.currentTarget.value = "";
-  }}
-/>
           <p>分类：{product.category}</p>
 
           <label>商品名称</label>
