@@ -97,14 +97,6 @@ async function addProduct() {
     setAdding(false);
   }
 }
-      setProducts(data);
-    } catch {
-      setMessage("网络错误，无法读取商品");
-    } finally {
-      setLoading(false);
-    }
-  }
-
   useEffect(() => {
     loadProducts();
   }, []);
