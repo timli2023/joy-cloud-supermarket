@@ -435,6 +435,21 @@ async function addProduct() {
           </p>
 
           <button
+            <input
+  ref={fileInputRef}
+  type="file"
+  accept="image/jpeg,image/png,image/webp"
+  style={{ display: "none" }}
+  onChange={e => {
+    const file = e.target.files?.[0];
+
+    if (file && selectedProductId !== null) {
+      uploadProductImage(selectedProductId, file);
+    }
+
+    e.currentTarget.value = "";
+  }}
+/>
             onClick={() => saveProduct(product)}
             disabled={savingId === product.id}
             style={buttonStyle}
