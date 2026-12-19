@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Search, ShoppingCart, Truck, Store, Plus, Minus, X, Menu, ChevronRight, MapPin, Clock, Languages, Heart, PackageCheck } from 'lucide-react';
 
+
 type Product = {
   id: number;
   name: string;
@@ -12,7 +13,9 @@ type Product = {
   unit: string;
   emoji: string;
   tag?: string | null;
+  image_url?: string | null;
 };
+
 const categories = ['全部商品','水果蔬菜','乳制品','粮油食品','零食饮料','日用品'];
 const money = (n:number) => `${n.toFixed(2)} JOD`;
 
@@ -80,16 +83,25 @@ useEffect(() => {
               <Heart size={17}/>
             </button>
           </div>
-          <div className="product-info">
-            <small>{p.category}</small>
-            <h3>{p.name}</h3>
-            <p>{p.name_en} · {p.unit}</p>
-            <div className="product-bottom">
-              <strong>{money(p.price)}</strong>
-              <button onClick={() => add(p.id)} aria-label="加入购物车">
-                <Plus size={18}/>
-              </button>
-            </div>
+         
+<div className="product-image">
+  {p.image_url ? (
+    <img
+      src={p.image_url}
+      alt={p.name}
+      className="product-photo"
+    />
+  ) : (
+    <span className="product-emoji">{p.emoji}</span>
+  )}
+
+  {p.tag && <label>{p.tag}</label>}
+
+  <button className="heart" aria-label="收藏">
+    <Heart size={17}/>
+  </button>
+</div>
+
           </div>
         </article>
       ))}
