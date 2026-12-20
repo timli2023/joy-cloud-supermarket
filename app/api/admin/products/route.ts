@@ -80,6 +80,9 @@ export async function PATCH(req: NextRequest) {
     if (body.name_en !== undefined) {
       updates.name_en = String(body.name_en).trim();
     }
+    if (body.name_ar !== undefined) {
+  updates.name_ar = String(body.name_ar).trim();
+}
 if (body.image_url !== undefined) {
   if (
     typeof body.image_url !== "string" ||
