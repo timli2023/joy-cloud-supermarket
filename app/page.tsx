@@ -40,22 +40,6 @@ type Category = {
 };
 
 type Language = 'zh' | 'en' | 'ar';
-
-const categories = [
-  {
-    value: '全部商品',
-    zh: '全部商品',
-    en: 'All Products',
-    ar: 'جميع المنتجات',
-  },
-  ...dbCategories.map((c) => ({
-    value: c.value,
-    zh: c.name_zh,
-    en: c.name_en,
-    ar: c.name_ar,
-  })),
-];
-
 const money = (n: number) => `${n.toFixed(2)} JOD`;
 
 const translations = {
