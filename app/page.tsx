@@ -157,17 +157,15 @@ export default function Home() {
     setNotice(t.demoNotice);
   }
 
-  function getProductName(product: Product) {
-    if (lang === 'zh') return product.name;
-    if (lang === 'en') return product.name_en || product.name;
-    return product.name_ar || product.name;
-  }
+ function getProductName(product: Product) {
+  const zh = product.name?.trim();
+  const en = product.name_en?.trim();
+  const ar = product.name_ar?.trim();
 
-  function getCategoryName(value: string) {
-    const item = categories.find((c) => c.value === value);
-    if (!item) return value;
-    return item[lang];
-  }
+  if (lang === 'zh') return zh || en || ar || '未命名商品';
+  if (lang === 'en') return en || zh || ar || 'Unnamed product';
+  return ar || zh || en || 'منتج بدون اسم';
+}
 
   return (
     <main>
