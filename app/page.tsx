@@ -283,6 +283,8 @@ useEffect(() => {
 </span><b>{money(subtotal)}</b></div><button className="primary full" type="submit">
   {lang === "zh" ? "提交订单" : lang === "en" ? "Place Order" : "إرسال الطلب"}
 </button>{notice&&<p className="notice">{notice}</p>}</form></div></div>}
-    <button className="floating-cart" onClick={()=>setCartOpen(true)}><ShoppingCart/><span>购物车</span><b>{count}</b></button>
+    <button className="floating-cart" onClick={()=>setCartOpen(true)}><ShoppingCart/><span>
+  {lang === "zh" ? "购物车" : lang === "en" ? "Cart" : "السلة"}
+</span><b>{count}</b></button>
   </main>;
 }
