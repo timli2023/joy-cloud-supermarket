@@ -30,6 +30,14 @@ type Product = {
   tag?: string | null;
   image_url?: string | null;
 };
+type Category = {
+  id: number;
+  value: string;
+  name_zh: string;
+  name_en: string;
+  name_ar: string;
+  sort_order: number;
+};
 
 type Language = 'zh' | 'en' | 'ar';
 
@@ -96,6 +104,7 @@ export default function Home() {
   const [category, setCategory] = useState('全部商品');
   const [lang, setLang] = useState<Language>('zh');
   const [products, setProducts] = useState<Product[]>([]);
+  const [dbCategories, setDbCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [cart, setCart] = useState<Record<number, number>>({});
@@ -127,7 +136,23 @@ export default function Home() {
     }
     loadProducts();
   }, []);
+useEffect(() => {
+  async function loadCategories() {
+    try {
+      const res = await fetch('/api/categories');
+      if (!res.ok) throw new Error('Failed to load categories');
 
+      const data = await res.json();
+      if (Array.isArray(data)) {
+        setDbCategories(data);
+      }
+    } catch (error) {
+      console.error('加载分类失败:', error);
+    }
+  }
+
+  loadCategories();
+}, []);
   const filtered = useMemo(
     () => products.filter((p) =>
       (category === '全部商品' || p.category === category) &&
