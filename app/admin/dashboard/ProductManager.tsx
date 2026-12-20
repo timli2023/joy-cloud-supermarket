@@ -26,6 +26,7 @@ export default function ProductManager() {
 const [newProduct, setNewProduct] = useState({
   name: "",
   name_en: "",
+  name_ar: "",
   category: "",
   price: "0",
   unit: "个",
@@ -292,7 +293,17 @@ const data = await res.json();
     })}
     placeholder="例如：Fresh Milk"
   />
-
+<label>商品名称（阿拉伯语）</label>
+<input
+  style={inputStyle}
+  value={newProduct.name_ar}
+  onChange={e => setNewProduct({
+    ...newProduct,
+    name_ar: e.target.value
+  })}
+  placeholder="مثال: حليب طازج"
+  dir="rtl"
+/>
   <label>商品分类</label>
   <input
     style={inputStyle}
