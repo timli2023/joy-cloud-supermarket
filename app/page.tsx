@@ -71,7 +71,20 @@ useEffect(() => {
   function change(id:number,delta:number){setCart(v=>{const next={...v,[id]:Math.max(0,(v[id]||0)+delta)};if(!next[id])delete next[id];return next;});}
   function submitOrder(e:React.FormEvent){e.preventDefault();setNotice('这是网页展示版：订单提交功能将在连接数据库和后台后启用。');}
   return <main>
-    <div className="topline">欢迎来到喜乐点云上超市 · Amman, Jordan <span>新鲜好物，轻松到家</span></div>
+    <div className="topline">
+  {lang === "zh"
+    ? "欢迎来到喜乐点云上超市 · Amman, Jordan"
+    : lang === "en"
+    ? "Welcome to Joy Cloud Supermarket · Amman, Jordan"
+    : "مرحباً بكم في سوبر ماركت جوي كلاود · عمّان، الأردن"}
+  <span>
+    {lang === "zh"
+      ? "新鲜好物，轻松到家"
+      : lang === "en"
+      ? "Fresh products, delivered to your door"
+      : "منتجات طازجة تصلك حتى باب المنزل"}
+  </span>
+</div>
     <header className="header">
       <a className="brand" href="#home"><div className="brandmark">喜</div><div><strong>喜乐点</strong><small>JOY CLOUD SUPERMARKET</small></div></a>
      <div className="search">
