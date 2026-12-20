@@ -420,6 +420,16 @@ background: "#f5f6f0",
   }
   style={inputStyle}
 />
+          <label>商品名称（阿拉伯语）</label>
+<input
+  value={product.name_ar ?? ""}
+  onChange={e =>
+    updateProduct(product.id, "name_ar", e.target.value)
+  }
+  style={inputStyle}
+  dir="rtl"
+  placeholder="مثال: حليب طازج"
+/>
           <label>价格（JOD）</label>
           <input
             type="number"
