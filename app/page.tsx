@@ -280,7 +280,9 @@ useEffect(() => {
     : "المنطقة والشارع والمبنى ورقم الشقة"
 }/></label>}<div className="modal-total"><span>
   {lang === "zh" ? "商品小计" : lang === "en" ? "Subtotal" : "المجموع الفرعي"}
-</span><b>{money(subtotal)}</b></div><button className="primary full" type="submit">提交订单</button>{notice&&<p className="notice">{notice}</p>}</form></div></div>}
+</span><b>{money(subtotal)}</b></div><button className="primary full" type="submit">
+  {lang === "zh" ? "提交订单" : lang === "en" ? "Place Order" : "إرسال الطلب"}
+</button>{notice&&<p className="notice">{notice}</p>}</form></div></div>}
     <button className="floating-cart" onClick={()=>setCartOpen(true)}><ShoppingCart/><span>购物车</span><b>{count}</b></button>
   </main>;
 }
