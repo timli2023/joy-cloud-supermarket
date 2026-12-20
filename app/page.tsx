@@ -159,7 +159,11 @@ useEffect(() => {
 </div>
   
 {loading ? (
-  <div className="empty">正在加载商品，请稍候...</div>
+  <div className="empty">{lang === "zh"
+  ? "正在加载商品，请稍候..."
+  : lang === "en"
+  ? "Loading products, please wait..."
+  : "جارٍ تحميل المنتجات، يرجى الانتظار..."}</div>
 ) : (
   <>
     <div className="product-grid">
