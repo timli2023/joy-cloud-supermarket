@@ -86,7 +86,19 @@ useEffect(() => {
   </span>
 </div>
     <header className="header">
-      <a className="brand" href="#home"><div className="brandmark">喜</div><div><strong>喜乐点</strong><small>JOY CLOUD SUPERMARKET</small></div></a>
+     <a className="brand" href="#home">
+  <div className="brandmark">喜</div>
+  <div>
+    <strong>
+      {lang === "zh"
+        ? "喜乐点"
+        : lang === "en"
+        ? "Joy Cloud"
+        : "جوي كلاود"}
+    </strong>
+    <small>JOY CLOUD SUPERMARKET</small>
+  </div>
+</a>
      <div className="search">
   <Search size={18}/>
   <input
