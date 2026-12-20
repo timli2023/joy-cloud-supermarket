@@ -21,6 +21,10 @@ const categories = ['全部商品','水果蔬菜','乳制品','粮油食品','�
 const money = (n:number) => `${n.toFixed(2)} JOD`;
 
 export default function Home() {
+  useEffect(() => {
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.documentElement.lang = lang;
+}, [lang]);
   const [category,setCategory] = useState('全部商品');
   const [lang, setLang] = useState<"zh" | "en" | "ar">("zh");
   const [products, setProducts] = useState<Product[]>([]);
