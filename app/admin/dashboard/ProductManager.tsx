@@ -200,8 +200,6 @@ async function addProduct() {
 
 const data = await res.json();
 
-      const data = await res.json();
-
       if (!res.ok) {
         setMessage(data.error || "保存失败");
         return;
