@@ -265,7 +265,13 @@ useEffect(() => {
     ? "Enter your name"
     : "أدخل اسمك"
 }/></label><label>
-  {lang === "zh" ? "约旦电话号码" : lang === "en" ? "Jordan Phone Number" : "رقم الهاتف الأردني"}<input required value={customer.phone} onChange={e=>setCustomer({...customer,phone:e.target.value})} placeholder="例如 +9627XXXXXXXX"/></label>{method==='delivery'&&<label>配送地址<input required value={customer.address} onChange={e=>setCustomer({...customer,address:e.target.value})} placeholder="区域、街道、楼栋及门牌号"/></label>}<div className="modal-total"><span>商品小计</span><b>{money(subtotal)}</b></div><button className="primary full" type="submit">提交订单</button>{notice&&<p className="notice">{notice}</p>}</form></div></div>}
+  {lang === "zh" ? "约旦电话号码" : lang === "en" ? "Jordan Phone Number" : "رقم الهاتف الأردني"}<input required value={customer.phone} onChange={e=>setCustomer({...customer,phone:e.target.value})}placeholder={
+  lang === "zh"
+    ? "例如 +9627XXXXXXXX"
+    : lang === "en"
+    ? "Example: +9627XXXXXXXX"
+    : "مثال: +9627XXXXXXXX"
+}/></label>{method==='delivery'&&<label>配送地址<input required value={customer.address} onChange={e=>setCustomer({...customer,address:e.target.value})} placeholder="区域、街道、楼栋及门牌号"/></label>}<div className="modal-total"><span>商品小计</span><b>{money(subtotal)}</b></div><button className="primary full" type="submit">提交订单</button>{notice&&<p className="notice">{notice}</p>}</form></div></div>}
     <button className="floating-cart" onClick={()=>setCartOpen(true)}><ShoppingCart/><span>购物车</span><b>{count}</b></button>
   </main>;
 }
