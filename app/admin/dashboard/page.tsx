@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { COOKIE_NAME, verifyAdminToken } from "@/lib/admin-auth";
 import ProductManager from "./ProductManager";
-
+import CategoryManager from "./CategoryManager";
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
@@ -35,6 +35,7 @@ export default async function DashboardPage() {
       </div>
 
       <ProductManager />
+      <CategoryManager />
     </main>
   );
 }
