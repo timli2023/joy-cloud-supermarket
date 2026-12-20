@@ -193,7 +193,7 @@ useEffect(() => {
 }
 function getCategoryName(value: string) {
   if (value === '全部商品') {
-    return t.all;
+    return t.allProducts;
   }
 
   const item = dbCategories.find((c) => c.value === value);
