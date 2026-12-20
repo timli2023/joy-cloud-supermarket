@@ -4,6 +4,14 @@
 import { useEffect, useRef, useState } from "react";
 
 type Product = {
+  type Category = {
+  id: number;
+  value: string;
+  name_zh: string;
+  name_en: string;
+  name_ar: string;
+  sort_order: number;
+};
   id: number;
   name: string;
   name_en: string;
@@ -20,6 +28,7 @@ image_url?: string | null;
 
 export default function ProductManager() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [savingId, setSavingId] = useState<number | null>(null);
