@@ -271,7 +271,8 @@ useEffect(() => {
     : lang === "en"
     ? "Example: +9627XXXXXXXX"
     : "مثال: +9627XXXXXXXX"
-}/></label>{method==='delivery'&&<label>配送地址<input required value={customer.address} onChange={e=>setCustomer({...customer,address:e.target.value})} placeholder="区域、街道、楼栋及门牌号"/></label>}<div className="modal-total"><span>商品小计</span><b>{money(subtotal)}</b></div><button className="primary full" type="submit">提交订单</button>{notice&&<p className="notice">{notice}</p>}</form></div></div>}
+}/></label>{method==='delivery'&&<label>
+  {lang === "zh" ? "配送地址" : lang === "en" ? "Delivery Address" : "عنوان التوصيل"}<input required value={customer.address} onChange={e=>setCustomer({...customer,address:e.target.value})} placeholder="区域、街道、楼栋及门牌号"/></label>}<div className="modal-total"><span>商品小计</span><b>{money(subtotal)}</b></div><button className="primary full" type="submit">提交订单</button>{notice&&<p className="notice">{notice}</p>}</form></div></div>}
     <button className="floating-cart" onClick={()=>setCartOpen(true)}><ShoppingCart/><span>购物车</span><b>{count}</b></button>
   </main>;
 }
