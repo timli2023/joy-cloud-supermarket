@@ -162,7 +162,7 @@ async function addProduct() {
 
  function updateProduct(
   id: number,
-  field: "name" | "name_en" | "price" | "stock_quantity",
+  field: "name" | "name_en" | "name_ar" | "price" | "stock_quantity",
   value: string
 ) {
   setProducts(current =>
@@ -171,7 +171,7 @@ async function addProduct() {
         ? {
             ...p,
             [field]:
-              field === "name" || field === "name_en"
+              field === "name" || field === "name_en" || field === "name_ar"
                 ? value
                 : Number(value)
           }
