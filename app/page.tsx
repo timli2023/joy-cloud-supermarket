@@ -85,7 +85,18 @@ useEffect(() => {
     <section className="hero" id="home"><div className="hero-copy"><div className="eyebrow"><span/> JOYFUL SHOPPING, EVERY DAY</div><h1>新鲜生活<br/><em>从喜乐开始。</em></h1><p>精选每日新鲜食材与生活好物。轻松下单，送货到家，或到店自取。</p><div className="hero-buttons"><a href="#products" className="primary">立即选购 <ChevronRight size={17}/></a><button className="secondary" onClick={()=>{setMethod('pickup');setCartOpen(true)}}><Store size={17}/> 到店自取</button></div><div className="hero-points"><span><Truck size={16}/> 便捷配送</span><span><PackageCheck size={16}/> 精选好物</span><span><Heart size={16}/> 用心服务</span></div></div><div className="hero-art"><div className="sun"/><div className="produce">🥬</div><div className="produce p2">🍊</div><div className="produce p3">🥑</div><div className="produce p4">🍅</div><div className="hero-note"><b>FRESH PICKS</b><small>每天新鲜 · 用心挑选</small></div></div></section>
     <section className="service-strip" id="service"><div><Truck/><b>送货上门</b><small>下单后安排配送</small></div><div><Store/><b>到店自取</b><small>提前下单，方便取货</small></div><div><MapPin/><b>服务安曼</b><small>配送范围以实际确认为准</small></div><div><Clock/><b>轻松购物</b><small>随时浏览，方便下单</small></div></section>
     <section className="products-section" id="products"><div className="section-heading"><div><div className="eyebrow">SHOP BY CATEGORY</div><h2>发现每日好物</h2><p>为每一个家庭，挑选新鲜与品质。</p></div><a href="#products" onClick={()=>setCategory('全部商品')}>浏览全部商品 <ChevronRight size={16}/></a></div>
-      <div className="category-row">{categories.map((c,i)=><button key={c} className={category===c?'active':''} onClick={()=>setCategory(c)}><span>{['🛍️','🥬','🥛','🍚','🍪','🧼'][i]}</span>{c}</button>)}</div>
+      <div className="category-row">
+  {categories.map((c, i) => (
+    <button
+      key={c.value}
+      className={category === c.value ? "active" : ""}
+      onClick={() => setCategory(c.value)}
+    >
+      <span>{['🛍️','🥬','🥛','🍚','🍪','🧼'][i]}</span>
+      {lang === "zh" ? c.zh : lang === "en" ? c.en : c.ar}
+    </button>
+  ))}
+</div>
   
 {loading ? (
   <div className="empty">正在加载商品，请稍候...</div>
