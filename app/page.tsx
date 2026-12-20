@@ -21,6 +21,7 @@ const money = (n:number) => `${n.toFixed(2)} JOD`;
 
 export default function Home() {
   const [category,setCategory] = useState('全部商品');
+  const [lang, setLang] = useState<"zh" | "en" | "ar">("zh");
   const [products, setProducts] = useState<Product[]>([]);
 const [loading, setLoading] = useState(true);
 
@@ -62,7 +63,11 @@ useEffect(() => {
     <header className="header">
       <a className="brand" href="#home"><div className="brandmark">喜</div><div><strong>喜乐点</strong><small>JOY CLOUD SUPERMARKET</small></div></a>
       <div className="search"><Search size={18}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="搜索商品 / Search products..."/><kbd>⌕</kbd></div>
-      <div className="head-actions"><button className="lang" onClick={()=>setLang(v=>v==='中文'?'English':v==='English'?'العربية':'中文')}><Languages size={17}/>{lang}</button><button className="cartbtn" onClick={()=>setCartOpen(true)}><ShoppingCart size={19}/>购物车 <b>{count}</b></button></div>
+      <div className="head-actions"><button className="lang" onClick={() =>
+  setLang(v =>
+    v === "zh" ? "en" : v === "en" ? "ar" : "zh"
+  )
+}><Languages size={17}/>{lang}</button><button className="cartbtn" onClick={()=>setCartOpen(true)}><ShoppingCart size={19}/>购物车 <b>{count}</b></button></div>
     </header>
     <nav className="nav"><button className="navmenu"><Menu size={17}/> 商品分类</button><a href="#home">首页</a><a href="#products">全部商品</a><a href="#service">配送服务</a><a href="#service">关于我们</a><span>每日精选 · 新鲜直达</span></nav>
     <section className="hero" id="home"><div className="hero-copy"><div className="eyebrow"><span/> JOYFUL SHOPPING, EVERY DAY</div><h1>新鲜生活<br/><em>从喜乐开始。</em></h1><p>精选每日新鲜食材与生活好物。轻松下单，送货到家，或到店自取。</p><div className="hero-buttons"><a href="#products" className="primary">立即选购 <ChevronRight size={17}/></a><button className="secondary" onClick={()=>{setMethod('pickup');setCartOpen(true)}}><Store size={17}/> 到店自取</button></div><div className="hero-points"><span><Truck size={16}/> 便捷配送</span><span><PackageCheck size={16}/> 精选好物</span><span><Heart size={16}/> 用心服务</span></div></div><div className="hero-art"><div className="sun"/><div className="produce">🥬</div><div className="produce p2">🍊</div><div className="produce p3">🥑</div><div className="produce p4">🍅</div><div className="hero-note"><b>FRESH PICKS</b><small>每天新鲜 · 用心挑选</small></div></div></section>
