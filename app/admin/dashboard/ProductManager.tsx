@@ -199,7 +199,7 @@ async function addProduct() {
   price: product.price,
   stock_quantity: product.stock_quantity
 })
-
+});
 const data = await res.json();
 
       if (!res.ok) {
