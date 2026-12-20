@@ -159,22 +159,25 @@ async function addProduct() {
     loadProducts();
   }, []);
 
-  function updateProduct(
-    id: number,
-    field: "name" | "price" | "stock_quantity",
-    value: string
-  ) {
-    setProducts(current =>
-      current.map(p =>
-        p.id === id
-          ? {
-              ...p,
-              [field]: field === "name" ? value : Number(value)
-            }
-          : p
-      )
-    );
-  }
+ function updateProduct(
+  id: number,
+  field: "name" | "name_en" | "price" | "stock_quantity",
+  value: string
+) {
+  setProducts(current =>
+    current.map(p =>
+      p.id === id
+        ? {
+            ...p,
+            [field]:
+              field === "name" || field === "name_en"
+                ? value
+                : Number(value)
+          }
+        : p
+    )
+  );
+}
 
   async function saveProduct(product: Product) {
     setSavingId(product.id);
