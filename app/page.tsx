@@ -192,9 +192,18 @@ useEffect(() => {
   return ar || zh || en || 'منتج بدون اسم';
 }
 function getCategoryName(value: string) {
-  const item = categories.find((c) => c.value === value);
+  if (value === '全部商品') {
+    return t.all;
+  }
+
+  const item = dbCategories.find((c) => c.value === value);
+
   if (!item) return value;
-  return item[lang];
+
+  if (lang === 'zh') return item.name_zh;
+  if (lang === 'en') return item.name_en;
+
+  return item.name_ar;
 }
   return (
     <main>
