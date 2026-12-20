@@ -74,7 +74,21 @@ useEffect(() => {
     <div className="topline">欢迎来到喜乐点云上超市 · Amman, Jordan <span>新鲜好物，轻松到家</span></div>
     <header className="header">
       <a className="brand" href="#home"><div className="brandmark">喜</div><div><strong>喜乐点</strong><small>JOY CLOUD SUPERMARKET</small></div></a>
-      <div className="search"><Search size={18}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="搜索商品 / Search products..."/><kbd>⌕</kbd></div>
+     <div className="search">
+  <Search size={18}/>
+  <input
+    value={search}
+    onChange={e => setSearch(e.target.value)}
+    placeholder={
+      lang === "zh"
+        ? "搜索商品..."
+        : lang === "en"
+        ? "Search products..."
+        : "ابحث عن المنتجات..."
+    }
+  />
+  <kbd>⌕</kbd>
+</div>
       <div className="head-actions"><button className="lang" onClick={() =>
   setLang(v =>
     v === "zh" ? "en" : v === "en" ? "ar" : "zh"
