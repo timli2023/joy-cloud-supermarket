@@ -376,7 +376,8 @@ async function addProduct() {
     style={{
       width: "120px",
       height: "120px",
-      objectFit: "cover",
+      objectFit: "contain",
+background: "#f5f6f0",
       borderRadius: "10px",
       display: "block",
       marginBottom: "10px"
