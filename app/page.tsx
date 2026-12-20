@@ -233,7 +233,13 @@ useEffect(() => {
   {lang === "zh" ? "购物车还是空的" : lang === "en" ? "Your cart is empty" : "سلة التسوق فارغة"}
 </p><button className="primary" onClick={()=>setCartOpen(false)}>
   {lang === "zh" ? "继续购物" : lang === "en" ? "Continue Shopping" : "مواصلة التسوق"}
-</button></div>:<><div className="cart-list">{cartProducts.map(p=><div className="cart-item" key={p.id}><div className="mini-emoji">{p.emoji}</div><div className="cart-desc"><b>{p.name}</b><small>{money(p.price)} / {p.unit}</small><strong>{money(p.price*cart[p.id])}</strong></div><div className="qty"><button onClick={()=>change(p.id,-1)}><Minus size={14}/></button><b>{cart[p.id]}</b><button onClick={()=>change(p.id,1)}><Plus size={14}/></button></div></div>)}</div><div className="cart-total"><div><span>
+</button></div>:<><div className="cart-list">{cartProducts.map(p=><div className="cart-item" key={p.id}><div className="mini-emoji">{p.emoji}</div><div className="cart-desc"><b>
+  {lang === "zh"
+    ? p.name
+    : lang === "en"
+    ? (p.name_en || p.name)
+    : (p.name_ar || p.name)}
+</b><small>{money(p.price)} / {p.unit}</small><strong>{money(p.price*cart[p.id])}</strong></div><div className="qty"><button onClick={()=>change(p.id,-1)}><Minus size={14}/></button><b>{cart[p.id]}</b><button onClick={()=>change(p.id,1)}><Plus size={14}/></button></div></div>)}</div><div className="cart-total"><div><span>
   {lang === "zh" ? "商品小计" : lang === "en" ? "Subtotal" : "المجموع الفرعي"}
 </span><b>{money(subtotal)}</b></div><small>
   {lang === "zh"
