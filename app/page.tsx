@@ -217,7 +217,11 @@ useEffect(() => {
 
     {filtered.length === 0 && (
       <div className="empty">
-        没有找到相关商品，请尝试其他关键词。
+        {lang === "zh"
+  ? "没有找到相关商品，请尝试其他关键词。"
+  : lang === "en"
+  ? "No products found. Try another keyword."
+  : "لم يتم العثور على منتجات. جرّب كلمة أخرى."}
       </div>
     )}
   </>
