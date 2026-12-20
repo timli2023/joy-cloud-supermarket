@@ -8,6 +8,7 @@ type Product = {
   id: number;
   name: string;
   name_en: string;
+    name_ar: string;
   category: string;
   price: number;
   unit: string;
