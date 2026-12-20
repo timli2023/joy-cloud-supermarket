@@ -304,16 +304,22 @@ const data = await res.json();
   placeholder="مثال: حليب طازج"
   dir="rtl"
 />
-  <label>商品分类</label>
-  <input
-    style={inputStyle}
-    value={newProduct.category}
-    onChange={e => setNewProduct({
-      ...newProduct,
-      category: e.target.value
-    })}
-    placeholder="例如：食品、饮料、水果"
-  />
+ <label>商品分类</label>
+<select
+  style={inputStyle}
+  value={newProduct.category}
+  onChange={e => setNewProduct({
+    ...newProduct,
+    category: e.target.value
+  })}
+>
+  <option value="">请选择商品分类</option>
+  {categories.map(c => (
+    <option key={c.id} value={c.value}>
+      {c.name_zh}
+    </option>
+  ))}
+</select>
 
   <label>价格（JOD）</label>
   <input
