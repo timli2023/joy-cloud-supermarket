@@ -316,7 +316,7 @@ function getCategoryName(value: string) {
         <div className="category-row">
           {categories.map((c, i) => (
             <button key={c.value} className={category === c.value ? 'active' : ''} onClick={() => setCategory(c.value)}>
-              <span>{['🛍️', '🥬', '🥛', '🍚', '🍪', '🧼'][i]}</span>
+              <span>{['🛍️', '🥬', '🥛', '🍚', '🍪', '🧼'][i] || '📦'}</span>
               {c[lang]}
             </button>
           ))}
