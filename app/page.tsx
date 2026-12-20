@@ -48,7 +48,6 @@ useEffect(() => {
   const [cartOpen,setCartOpen] = useState(false);
   const [checkout,setCheckout] = useState(false);
   const [method,setMethod] = useState<'delivery'|'pickup'>('delivery');
-  const [lang,setLang] = useState('中文');
   const [notice,setNotice] = useState('');
   const [customer,setCustomer] = useState({name:'',phone:'',address:''});
   const filtered = useMemo(()=>products.filter(p=>(category==='全部商品'||p.category===category)&&(`${p.name} ${p.name_en}`).toLowerCase().includes(search.toLowerCase())),[category,search]);
