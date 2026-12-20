@@ -166,7 +166,11 @@ export default function Home() {
   if (lang === 'en') return en || zh || ar || 'Unnamed product';
   return ar || zh || en || 'منتج بدون اسم';
 }
-
+function getCategoryName(value: string) {
+  const item = categories.find((c) => c.value === value);
+  if (!item) return value;
+  return item[lang];
+}
   return (
     <main>
       <div className="topline">
