@@ -83,6 +83,16 @@ export async function PATCH(req: NextRequest) {
     if (body.name_ar !== undefined) {
   updates.name_ar = String(body.name_ar).trim();
 }
+    if (body.category !== undefined) {
+  if (typeof body.category !== "string" || !body.category.trim()) {
+    return NextResponse.json(
+      { error: "商品分类不能为空" },
+      { status: 400 }
+    );
+  }
+
+  updates.category = body.category.trim();
+}
 if (body.image_url !== undefined) {
   if (
     typeof body.image_url !== "string" ||
