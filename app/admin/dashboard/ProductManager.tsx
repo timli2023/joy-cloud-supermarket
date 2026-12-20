@@ -190,12 +190,12 @@ async function addProduct() {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          id: product.id,
-          name: product.name,
-          price: product.price,
-          stock_quantity: product.stock_quantity
-        })
-      });
+  id: product.id,
+  name: product.name,
+  name_en: product.name_en,
+  price: product.price,
+  stock_quantity: product.stock_quantity
+})
 
       const data = await res.json();
 
