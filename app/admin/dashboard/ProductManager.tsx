@@ -212,21 +212,6 @@ function updateProduct(
     )
   );
 }
-  setProducts(current =>
-    current.map(p =>
-      p.id === id
-        ? {
-            ...p,
-            [field]:
-              field === "name" || field === "name_en" || field === "name_ar"
-                ? value
-                : Number(value)
-          }
-        : p
-    )
-  );
-}
-
   async function saveProduct(product: Product) {
     setSavingId(product.id);
     setMessage("");
@@ -340,63 +325,10 @@ const data = await res.json();
     })}
     placeholder="例如：Fresh Milk"
   />
-<label>阿拉伯语商品名称</label>
+<label>商品名称（阿拉伯语）</label>
 <input
   type="text"
-  value={product.name_ar || ""}
-  onChange={e =>
-    updateProduct(product.id, "name_ar", e.target.value)
-  }
   style={inputStyle}
-  dir="rtl"
-  placeholder="مثال: حليب طازج"
-/>
-
-<label>商品分类</label>
-<select
-  value={product.category}
-  onChange={e =>
-    updateProduct(product.id, "category", e.target.value)
-  }
-  style={inputStyle}
->
-  {product.category &&
-    !categories.some(c => c.value === product.category) && (
-      <option value={product.category}>
-        {product.category}（当前分类）
-      </option>
-    )}
-
-  {categories.map(c => (
-    <option key={c.id} value={c.value}>
-      {c.name_zh}
-    </option>
-  ))}
-</select>
-
-<label>价格（JOD）</label>
-<input
-  type="number"
-  min="0"
-  step="0.01"
-  value={product.price}
-  onChange={e =>
-    updateProduct(product.id, "price", e.target.value)
-  }
-  style={inputStyle}
-/>
-
-<label>库存数量</label>
-<input
-  type="number"
-  min="0"
-  step="1"
-  value={product.stock_quantity ?? 0}
-  onChange={e =>
-    updateProduct(product.id, "stock_quantity", e.target.value)
-  }
-  style={inputStyle}
-/>
   value={newProduct.name_ar}
   onChange={e => setNewProduct({
     ...newProduct,
@@ -405,7 +337,8 @@ const data = await res.json();
   placeholder="مثال: حليب طازج"
   dir="rtl"
 />
- <label>商品分类</label>
+
+<label>商品分类</label>
 <select
   style={inputStyle}
   value={newProduct.category}
