@@ -63,7 +63,7 @@ useEffect(() => {
   const [method,setMethod] = useState<'delivery'|'pickup'>('delivery');
   const [notice,setNotice] = useState('');
   const [customer,setCustomer] = useState({name:'',phone:'',address:''});
-  const filtered = useMemo(()=>products.filter(p=>(category==='全部商品'||p.category===category)&&(`${p.name} ${p.name_en}`).toLowerCase().includes(search.toLowerCase())),[category,search]);
+  const filtered = useMemo(()=>products.filter(p=>(category==='全部商品'||p.category===category)&&(`${p.name} ${p.name_en} ${p.name_ar}`).toLowerCase().includes(search.toLowerCase())),[category,search]);
   const count = Object.values(cart).reduce((a,b)=>a+b,0);
   const subtotal = products.reduce((sum,p)=>sum+p.price*(cart[p.id]||0),0);
   const cartProducts = products.filter(p=>cart[p.id]);
