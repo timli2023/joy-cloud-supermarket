@@ -140,16 +140,16 @@ async function addProduct() {
 
     setMessage("新商品添加成功！");
 
-    setNewProduct({
-      name: "",
-      name_en: "",
-      category: "",
-      price: "0",
-      unit: "个",
-      emoji: "🛒",
-      stock_quantity: "0"
-    });
-
+   setNewProduct({
+  name: "",
+  name_en: "",
+  name_ar: "",
+  category: "",
+  price: "0",
+  unit: "个",
+  emoji: "🛒",
+  stock_quantity: "0"
+});
     await loadProducts();
   } catch {
     setMessage("网络错误，新增商品失败");
