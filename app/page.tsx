@@ -17,7 +17,14 @@ type Product = {
   image_url?: string | null;
 };
 
-const categories = ['全部商品','水果蔬菜','乳制品','粮油食品','零食饮料','日用品'];
+const categories = [
+  { value: "全部商品", zh: "全部商品", en: "All Products", ar: "جميع المنتجات" },
+  { value: "水果蔬菜", zh: "水果蔬菜", en: "Fruits & Vegetables", ar: "الفواكه والخضروات" },
+  { value: "乳制品", zh: "乳制品", en: "Dairy", ar: "منتجات الألبان" },
+  { value: "粮油食品", zh: "粮油食品", en: "Food & Grains", ar: "الأغذية والحبوب" },
+  { value: "零食饮料", zh: "零食饮料", en: "Snacks & Drinks", ar: "الوجبات الخفيفة والمشروبات" },
+  { value: "日用品", zh: "日用品", en: "Daily Essentials", ar: "المستلزمات اليومية" }
+];
 const money = (n:number) => `${n.toFixed(2)} JOD`;
 
 export default function Home() {
