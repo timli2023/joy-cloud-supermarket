@@ -102,8 +102,21 @@ useEffect(() => {
 
           <div className="product-info">
             <small>{p.category}</small>
-           <h3>{lang === "en" ? (p.name_en || p.name) : p.name}</h3>
-<p>{lang === "en" ? p.name : p.name_en} · {p.unit}</p>
+          <h3>
+  {lang === "zh"
+    ? p.name
+    : lang === "en"
+    ? (p.name_en || p.name)
+    : (p.name_ar || p.name)}
+</h3>
+
+<p>
+  {lang === "zh"
+    ? p.name_en
+    : lang === "en"
+    ? p.name
+    : (p.name_en || p.name)} · {p.unit}
+</p>
 
             <div className="product-bottom">
               <strong>{money(p.price)}</strong>
