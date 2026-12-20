@@ -190,11 +190,28 @@ useEffect(() => {
 
   loadCategories();
 }, []);
- function updateProduct(
+function updateProduct(
   id: number,
-  field: "name" | "name_en" | "name_ar" | "price" | "stock_quantity",
+  field: "name" | "name_en" | "name_ar" | "category" | "price" | "stock_quantity",
   value: string
 ) {
+  setProducts(current =>
+    current.map(p =>
+      p.id === id
+        ? {
+            ...p,
+            [field]:
+              field === "name" ||
+              field === "name_en" ||
+              field === "name_ar" ||
+              field === "category"
+                ? value
+                : Number(value)
+          }
+        : p
+    )
+  );
+}
   setProducts(current =>
     current.map(p =>
       p.id === id
@@ -225,6 +242,7 @@ useEffect(() => {
   name: product.name,
   name_en: product.name_en,
   name_ar: product.name_ar,
+        category: product.category,
   price: product.price,
   stock_quantity: product.stock_quantity
 })
@@ -437,7 +455,27 @@ background: "#f5f6f0",
 ) : (
   <p style={{ color: "#999" }}>暂未上传商品图片</p>
 )}
-          <p>分类：{product.category}</p>
+          <label>商品分类</label>
+<select
+  value={product.category}
+  onChange={e =>
+    updateProduct(product.id, "category", e.target.value)
+  }
+  style={inputStyle}
+>
+  {product.category &&
+    !categories.some(c => c.value === product.category) && (
+      <option value={product.category}>
+        {product.category}（当前分类）
+      </option>
+    )}
+
+  {categories.map(c => (
+    <option key={c.id} value={c.value}>
+      {c.name_zh}
+    </option>
+  ))}
+</select>
 
           <label>商品名称</label>
           <input
