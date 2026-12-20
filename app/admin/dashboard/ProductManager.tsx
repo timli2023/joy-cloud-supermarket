@@ -399,7 +399,14 @@ background: "#f5f6f0",
             }
             style={inputStyle}
           />
-
+<label>商品名称（英文）</label>
+<input
+  value={product.name_en ?? ""}
+  onChange={e =>
+    updateProduct(product.id, "name_en", e.target.value)
+  }
+  style={inputStyle}
+/>
           <label>价格（JOD）</label>
           <input
             type="number"
