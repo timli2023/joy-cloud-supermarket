@@ -118,8 +118,15 @@ useEffect(() => {
   setLang(v =>
     v === "zh" ? "en" : v === "en" ? "ar" : "zh"
   )
-}><Languages size={17}/>{lang}</button><button className="cartbtn" onClick={()=>setCartOpen(true)}><ShoppingCart size={19}/>购物车 <b>{count}</b></button></div>
-    </header>
+}><Languages size={17}/>{lang}</button><button className="cartbtn" onClick={()=>setCartOpen(true)}><ShoppingCart size={19}/>
+{lang === "zh"
+  ? "购物车"
+  : lang === "en"
+  ? "Cart"
+  : "السلة"}
+<b>{count}</b>
+</button>
+</div>
     <nav className="nav"><button className="navmenu"><Menu size={17}/> 商品分类</button><a href="#home">首页</a><a href="#products">全部商品</a><a href="#service">配送服务</a><a href="#service">关于我们</a><span>每日精选 · 新鲜直达</span></nav>
     <section className="hero" id="home"><div className="hero-copy"><div className="eyebrow"><span/> JOYFUL SHOPPING, EVERY DAY</div><h1>新鲜生活<br/><em>从喜乐开始。</em></h1><p>精选每日新鲜食材与生活好物。轻松下单，送货到家，或到店自取。</p><div className="hero-buttons"><a href="#products" className="primary">立即选购 <ChevronRight size={17}/></a><button className="secondary" onClick={()=>{setMethod('pickup');setCartOpen(true)}}><Store size={17}/> 到店自取</button></div><div className="hero-points"><span><Truck size={16}/> 便捷配送</span><span><PackageCheck size={16}/> 精选好物</span><span><Heart size={16}/> 用心服务</span></div></div><div className="hero-art"><div className="sun"/><div className="produce">🥬</div><div className="produce p2">🍊</div><div className="produce p3">🥑</div><div className="produce p4">🍅</div><div className="hero-note"><b>FRESH PICKS</b><small>每天新鲜 · 用心挑选</small></div></div></section>
     <section className="service-strip" id="service"><div><Truck/><b>送货上门</b><small>下单后安排配送</small></div><div><Store/><b>到店自取</b><small>提前下单，方便取货</small></div><div><MapPin/><b>服务安曼</b><small>配送范围以实际确认为准</small></div><div><Clock/><b>轻松购物</b><small>随时浏览，方便下单</small></div></section>
