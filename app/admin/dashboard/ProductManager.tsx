@@ -168,7 +168,28 @@ async function addProduct() {
   useEffect(() => {
     loadProducts();
   }, []);
+useEffect(() => {
+  async function loadCategories() {
+    try {
+      const res = await fetch("/api/categories");
 
+      if (!res.ok) {
+        throw new Error("读取分类失败");
+      }
+
+      const data = await res.json();
+
+      if (Array.isArray(data)) {
+        setCategories(data);
+      }
+    } catch (error) {
+      console.error("读取商品分类失败:", error);
+      setMessage("读取商品分类失败");
+    }
+  }
+
+  loadCategories();
+}, []);
  function updateProduct(
   id: number,
   field: "name" | "name_en" | "name_ar" | "price" | "stock_quantity",
