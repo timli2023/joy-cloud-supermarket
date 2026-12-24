@@ -133,13 +133,19 @@ export async function POST(req: NextRequest) {
         .select()
         .single();
 
-    if (orderError || !order) {
-      console.error("Create order error:", orderError);
-      return NextResponse.json(
-        { error: "创建订单失败，请检查订单表字段" },
-        { status: 500 }
-      );
-    }
+   if (orderError || !order) {
+  console.error("Create order error:", orderError);
+
+  return NextResponse.json(
+    {
+      error: orderError?.message || "订单数据为空",
+      details: orderError?.details,
+      hint: orderError?.hint,
+      code: orderError?.code,
+    },
+    { status: 500 }
+  );
+}
 
     const { error: itemsError } = await supabaseAdmin
       .from("order_items")
