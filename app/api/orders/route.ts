@@ -118,20 +118,23 @@ export async function POST(req: NextRequest) {
       0
     );
 
-    const { data: order, error: orderError } =
-      await supabaseAdmin
-        .from("orders")
-        .insert({
-          order_no: `JC-${Date.now()}`,
-          name: name.trim(),
-          phone: phone.trim(),
-          fulfillment_method,
-          delivery_address: (delivery_address ?? "").trim(),
-          subtotal,
-          status: "pending",
-        })
-        .select()
-        .single();
+   
+const { data: order, error: orderError } =
+  await supabaseAdmin
+    .from("orders")
+    .insert({
+      order_number: `JC-${Date.now()}`,
+      customer_name: name.trim(),
+      phone: phone.trim(),
+      fulfillment_method,
+      delivery_address: (delivery_address ?? "").trim(),
+      subtotal,
+      currency: "JOD",
+      status: "pending",
+    })
+    .select()
+    .single();
+
 
    if (orderError || !order) {
   console.error("Create order error:", orderError);
