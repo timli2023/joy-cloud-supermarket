@@ -247,11 +247,6 @@ async function submitOrder(e: React.FormEvent<HTMLFormElement>) {
     });
   }
 
-  function submitOrder(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setNotice(t.demoNotice);
-  }
-
  function getProductName(product: Product) {
   const zh = product.name?.trim();
   const en = product.name_en?.trim();
