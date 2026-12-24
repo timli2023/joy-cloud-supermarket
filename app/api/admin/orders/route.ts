@@ -78,6 +78,7 @@ export async function GET(req: NextRequest) {
 }
 
 // 修改订单状态
+
 export async function PATCH(req: NextRequest) {
   try {
     if (!isAdmin(req)) {
@@ -90,37 +91,59 @@ export async function PATCH(req: NextRequest) {
     const body = await req.json();
     const { id, status } = body;
 
-    if (!id || !validStatuses.includes(status)) {
+    const validStatuses = [
+      "pending",
+      "confirmed",
+      "preparing",
+      "completed",
+      "cancelled",
+    ];
+
+    if (
+      !id ||
+      typeof id !== "string" ||
+      !validStatuses.includes(status)
+    ) {
       return NextResponse.json(
         { error: "订单编号或订单状态无效" },
         { status: 400 }
       );
     }
 
-    const { data, error } = await supabaseAdmin
-      .from("orders")
-      .update({ status })
-      .eq("id", id)
-      .select()
-      .single();
+    // 调用数据库函数：更新订单状态并恢复库存
+    const { data, error } = await supabaseAdmin.rpc(
+      "update_order_status_with_stock",
+      {
+        p_order_id: id,
+        p_status: status,
+      }
+    );
 
     if (error) {
       console.error("修改订单状态失败:", error);
+
       return NextResponse.json(
-        { error: "修改订单状态失败" },
+        { error: error.message || "修改订单状态失败" },
         { status: 500 }
       );
     }
 
     return NextResponse.json({
       success: true,
-      order: data,
-      message: "订单状态更新成功",
+      order: data.order,
+      message: data.message,
     });
+
   } catch (error) {
     console.error("Orders PATCH error:", error);
+
     return NextResponse.json(
-      { error: "服务器发生错误" },
+      {
+        error:
+          error instanceof Error
+            ? error.message
+            : "服务器发生错误",
+      },
       { status: 500 }
     );
   }
