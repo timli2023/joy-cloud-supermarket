@@ -34,12 +34,12 @@ export async function GET(req: NextRequest) {
       .order("created_at", { ascending: false });
 
     if (error) {
-      console.error("读取订单失败:", error);
-      return NextResponse.json(
-        { error: "读取订单失败" },
-        { status: 500 }
-      );
-    }
+  console.error("读取订单失败:", error);
+  return NextResponse.json(
+    { error: error.message },
+    { status: 500 }
+  );
+}
 
     if (!orders || orders.length === 0) {
       return NextResponse.json([]);
@@ -52,13 +52,13 @@ export async function GET(req: NextRequest) {
       .select("*")
       .in("order_id", orderIds);
 
-    if (itemsError) {
-      console.error("读取订单商品失败:", itemsError);
-      return NextResponse.json(
-        { error: "读取订单商品失败" },
-        { status: 500 }
-      );
-    }
+  if (itemsError) {
+  console.error("读取订单商品失败:", itemsError);
+  return NextResponse.json(
+    { error: itemsError.message },
+    { status: 500 }
+  );
+}
 
     const result = orders.map((order) => ({
       ...order,
