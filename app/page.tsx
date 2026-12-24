@@ -215,7 +215,7 @@ async function submitOrder(e: React.FormEvent<HTMLFormElement>) {
     }
 
     setNotice(
-      `订单提交成功！订单编号：${data.order.order_no}`
+      `订单提交成功！订单编号：${data.order.order_number}`
     );
 
     setCart({});
