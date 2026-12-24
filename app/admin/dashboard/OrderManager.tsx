@@ -12,13 +12,14 @@ type OrderItem = {
 };
 
 type Order = {
-  id: number;
-  order_no: string;
-  name: string;
+  id: string;
+  order_number: string;
+  customer_name: string;
   phone: string;
   fulfillment_method: string;
   delivery_address: string;
   subtotal: number;
+  currency: string;
   status: string;
   created_at: string;
   items: OrderItem[];
@@ -36,8 +37,8 @@ export default function OrderManager() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
-  const [savingId, setSavingId] = useState<number | null>(null);
-  const [selectedOrder, setSelectedOrder] = useState<number | null>(null);
+  const [savingId, setSavingId] = useState<string | null>(null);
+  const [selectedOrder, setSelectedOrder] = useState<string | null>(null);
 
   async function loadOrders() {
     try {
@@ -49,6 +50,7 @@ export default function OrderManager() {
       }
 
       setOrders(data);
+      setMessage("");
     } catch (error) {
       setMessage(
         error instanceof Error ? error.message : "读取订单失败"
@@ -58,7 +60,7 @@ export default function OrderManager() {
     }
   }
 
-  async function updateStatus(id: number, status: string) {
+  async function updateStatus(id: string, status: string) {
     setSavingId(id);
     setMessage("");
 
@@ -154,16 +156,18 @@ export default function OrderManager() {
                 }}
               >
                 <strong style={{ color: "#166534" }}>
-                  {order.order_no}
+                  {order.order_number}
                 </strong>
 
                 <strong>
-                  {Number(order.subtotal).toFixed(2)} JOD
+                  {Number(order.subtotal).toFixed(2)}{" "}
+                  {order.currency || "JOD"}
                 </strong>
               </div>
 
-              <p>顾客：{order.name}</p>
+              <p>顾客：{order.customer_name}</p>
               <p>电话：{order.phone}</p>
+
               <p>
                 配送方式：
                 {order.fulfillment_method === "delivery"
@@ -243,21 +247,25 @@ export default function OrderManager() {
                 >
                   <strong>订单商品：</strong>
 
-                  {order.items.map((item) => (
-                    <div
-                      key={item.id}
-                      style={{
-                        padding: "8px 0",
-                        borderBottom: "1px solid #d1fae5",
-                      }}
-                    >
-                      {item.product_name}
-                      {" × "}
-                      {item.quantity}
-                      {" — "}
-                      {Number(item.line_total).toFixed(2)} JOD
-                    </div>
-                  ))}
+                  {order.items?.length ? (
+                    order.items.map((item) => (
+                      <div
+                        key={item.id}
+                        style={{
+                          padding: "8px 0",
+                          borderBottom: "1px solid #d1fae5",
+                        }}
+                      >
+                        {item.product_name}
+                        {" × "}
+                        {item.quantity}
+                        {" — "}
+                        {Number(item.line_total).toFixed(2)} JOD
+                      </div>
+                    ))
+                  ) : (
+                    <p>没有商品明细</p>
+                  )}
                 </div>
               )}
             </div>
