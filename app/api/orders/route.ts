@@ -4,30 +4,77 @@ import { supabaseAdmin } from "@/lib/supabase-admin";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json();
 
-    const {
-      name,
-      phone,
-      fulfillment_method,
-      delivery_address,
-      items,
-    } = body;
+export async function PATCH(req: NextRequest) {
+  try {
+    const token = req.cookies.get(COOKIE_NAME)?.value;
+
+    if (!verifyAdminToken(token)) {
+      return NextResponse.json(
+        { error: "请先登录管理员账号" },
+        { status: 401 }
+      );
+    }
+
+    const body = await req.json();
+    const { id, status } = body;
+
+    const validStatuses = [
+      "pending",
+      "confirmed",
+      "preparing",
+      "completed",
+      "cancelled",
+    ];
 
     if (
-      !name?.trim() ||
-      !phone?.trim() ||
-      !fulfillment_method ||
-      !Array.isArray(items) ||
-      items.length === 0
+      !id ||
+      typeof id !== "string" ||
+      !validStatuses.includes(status)
     ) {
       return NextResponse.json(
-        { error: "请填写完整订单信息" },
+        { error: "订单编号或订单状态无效" },
         { status: 400 }
       );
     }
+
+    const { data, error } = await supabaseAdmin.rpc(
+      "update_order_status_with_stock",
+      {
+        p_order_id: id,
+        p_status: status,
+      }
+    );
+
+    if (error) {
+      console.error("更新订单状态失败:", error);
+
+      return NextResponse.json(
+        { error: error.message || "更新订单状态失败" },
+        { status: 400 }
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      order: data.order,
+      message: data.message,
+    });
+
+  } catch (error) {
+    console.error("Orders PATCH error:", error);
+
+    return NextResponse.json(
+      {
+        error:
+          error instanceof Error
+            ? error.message
+            : "服务器发生错误",
+      },
+      { status: 500 }
+    );
+  }
+}
 
     if (!["delivery", "pickup"].includes(fulfillment_method)) {
       return NextResponse.json(
