@@ -169,6 +169,72 @@ useEffect(() => {
   const subtotal = products.reduce((sum, p) => sum + p.price * (cart[p.id] || 0), 0);
   const cartProducts = products.filter((p) => cart[p.id]);
 
+async function submitOrder(e: React.FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+  setNotice("");
+
+  if (!customer.name.trim() || !customer.phone.trim()) {
+    setNotice("请填写姓名和电话号码");
+    return;
+  }
+
+  if (method === "delivery" && !customer.address.trim()) {
+    setNotice("请填写配送地址");
+    return;
+  }
+
+  if (cartProducts.length === 0) {
+    setNotice("购物车是空的");
+    return;
+  }
+
+  try {
+    const items = cartProducts.map((p) => ({
+      product_id: p.id,
+      quantity: cart[p.id],
+    }));
+
+    const res = await fetch("/api/orders", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name: customer.name,
+        phone: customer.phone,
+        fulfillment_method: method,
+        delivery_address: customer.address,
+        items,
+      }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.error || "订单提交失败");
+    }
+
+    setNotice(
+      `订单提交成功！订单编号：${data.order.order_no}`
+    );
+
+    setCart({});
+    setCustomer({
+      name: "",
+      phone: "",
+      address: "",
+    });
+
+  } catch (error) {
+    console.error("提交订单失败:", error);
+    setNotice(
+      error instanceof Error
+        ? error.message
+        : "网络错误，请稍后重试"
+    );
+  }
+}
+
   function add(id: number) {
     setCart((current) => ({ ...current, [id]: (current[id] || 0) + 1 }));
   }
