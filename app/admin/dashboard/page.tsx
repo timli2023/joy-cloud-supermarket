@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { COOKIE_NAME, verifyAdminToken } from "@/lib/admin-auth";
 import ProductManager from "./ProductManager";
+import OrderManager from "./OrderManager";
 import CategoryManager from "./CategoryManager";
 export const dynamic = "force-dynamic";
 
@@ -34,8 +35,11 @@ export default async function DashboardPage() {
         <p>管理员登录验证成功。</p>
       </div>
 
-      <ProductManager />
-      <CategoryManager />
+     <OrderManager />
+
+<ProductManager />
+
+<CategoryManager />
     </main>
   );
 }
