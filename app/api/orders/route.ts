@@ -46,143 +46,74 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const productIds = items.map((item: any) =>
-      Number(item.product_id)
-    );
+    const normalizedItems = items.map((item: any) => ({
+      product_id: Number(item.product_id),
+      quantity: Number(item.quantity),
+    }));
 
     if (
-      productIds.some(
-        (id: number) => !Number.isInteger(id) || id <= 0
+      normalizedItems.some(
+        (item: any) =>
+          !Number.isInteger(item.product_id) ||
+          item.product_id <= 0 ||
+          !Number.isInteger(item.quantity) ||
+          item.quantity <= 0
       )
     ) {
       return NextResponse.json(
-        { error: "商品编号无效" },
+        { error: "商品编号或数量无效" },
         { status: 400 }
       );
     }
 
-    const { data: products, error: productError } =
-      await supabaseAdmin
-        .from("products")
-        .select("id, name, price, stock_quantity, is_active")
-        .in("id", productIds);
+    // 合并重复商品，避免重复扣减时产生错误
+    const mergedItems = Object.values(
+      normalizedItems.reduce((acc: any, item: any) => {
+        acc[item.product_id] = acc[item.product_id] || {
+          product_id: item.product_id,
+          quantity: 0,
+        };
 
-    if (productError || !products) {
-      return NextResponse.json(
-        { error: "读取商品失败" },
-        { status: 500 }
-      );
-    }
-
-    const orderItems = [];
-
-    for (const item of items) {
-      const product = products.find(
-        (p) => p.id === Number(item.product_id)
-      );
-
-      const quantity = Number(item.quantity);
-
-      if (
-        !product ||
-        !product.is_active ||
-        !Number.isInteger(quantity) ||
-        quantity <= 0
-      ) {
-        return NextResponse.json(
-          { error: "订单中存在无效商品" },
-          { status: 400 }
-        );
-      }
-
-      if (quantity > product.stock_quantity) {
-        return NextResponse.json(
-          { error: `商品 ${product.name} 库存不足` },
-          { status: 400 }
-        );
-      }
-
-      const unitPrice = Number(product.price);
-
-      orderItems.push({
-        product_id: product.id,
-        product_name: product.name,
-        quantity,
-        unit_price: unitPrice,
-        line_total: unitPrice * quantity,
-      });
-    }
-
-    const subtotal = orderItems.reduce(
-      (sum, item) => sum + item.line_total,
-      0
+        acc[item.product_id].quantity += item.quantity;
+        return acc;
+      }, {})
     );
 
-   
-const { data: order, error: orderError } =
-  await supabaseAdmin
-    .from("orders")
-    .insert({
-      order_number: `JC-${Date.now()}`,
-      customer_name: name.trim(),
-      phone: phone.trim(),
-      fulfillment_method,
-      delivery_address: (delivery_address ?? "").trim(),
-      subtotal,
-      currency: "JOD",
-      status: "pending",
-    })
-    .select()
-    .single();
+    const { data, error } = await supabaseAdmin.rpc(
+      "create_order_with_stock",
+      {
+        p_customer_name: name.trim(),
+        p_phone: phone.trim(),
+        p_fulfillment_method: fulfillment_method,
+        p_delivery_address: (delivery_address ?? "").trim(),
+        p_items: mergedItems,
+      }
+    );
 
-
-   if (orderError || !order) {
-  console.error("Create order error:", orderError);
-
-  return NextResponse.json(
-    {
-      error: orderError?.message || "订单数据为空",
-      details: orderError?.details,
-      hint: orderError?.hint,
-      code: orderError?.code,
-    },
-    { status: 500 }
-  );
-}
-
-    const { error: itemsError } = await supabaseAdmin
-      .from("order_items")
-      .insert(
-        orderItems.map((item) => ({
-          order_id: order.id,
-          ...item,
-        }))
-      );
-
-    if (itemsError) {
-      console.error("Order items error:", itemsError);
-
-      await supabaseAdmin
-        .from("orders")
-        .delete()
-        .eq("id", order.id);
+    if (error) {
+      console.error("订单提交失败:", error);
 
       return NextResponse.json(
-        { error: "保存订单商品失败" },
-        { status: 500 }
+        { error: error.message || "订单提交失败" },
+        { status: 400 }
       );
     }
 
     return NextResponse.json({
       success: true,
-      order,
+      order: data.order,
       message: "订单提交成功",
     });
   } catch (error) {
     console.error("Order error:", error);
 
     return NextResponse.json(
-      { error: "服务器发生错误" },
+      {
+        error:
+          error instanceof Error
+            ? error.message
+            : "服务器发生错误",
+      },
       { status: 500 }
     );
   }
