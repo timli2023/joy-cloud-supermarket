@@ -4,24 +4,22 @@ import { supabaseAdmin } from "@/lib/supabase-admin";
 
 export const dynamic = "force-dynamic";
 
-// 顾客提交订单
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
 
     const {
-      customer_name,
-      customer_phone,
+      name,
+      phone,
+      fulfillment_method,
       delivery_address,
-      delivery_method,
       items,
-      total_amount,
     } = body;
 
     if (
-      !customer_name ||
-      !customer_phone ||
-      !delivery_method ||
+      !name?.trim() ||
+      !phone?.trim() ||
+      !fulfillment_method ||
       !Array.isArray(items) ||
       items.length === 0
     ) {
@@ -31,7 +29,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!["delivery", "pickup"].includes(delivery_method)) {
+    if (!["delivery", "pickup"].includes(fulfillment_method)) {
       return NextResponse.json(
         { error: "配送方式无效" },
         { status: 400 }
@@ -39,7 +37,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (
-      delivery_method === "delivery" &&
+      fulfillment_method === "delivery" &&
       !delivery_address?.trim()
     ) {
       return NextResponse.json(
@@ -48,21 +46,26 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const productIds = items.map((item: any) => Number(item.product_id));
+    const productIds = items.map((item: any) =>
+      Number(item.product_id)
+    );
 
     if (
-      productIds.some((id: number) => !Number.isInteger(id) || id <= 0)
+      productIds.some(
+        (id: number) => !Number.isInteger(id) || id <= 0
+      )
     ) {
       return NextResponse.json(
-        { error: "商品信息无效" },
+        { error: "商品编号无效" },
         { status: 400 }
       );
     }
 
-    const { data: products, error: productError } = await supabaseAdmin
-      .from("products")
-      .select("id, name, price, stock_quantity, is_active")
-      .in("id", productIds);
+    const { data: products, error: productError } =
+      await supabaseAdmin
+        .from("products")
+        .select("id, name, price, stock_quantity, is_active")
+        .in("id", productIds);
 
     if (productError || !products) {
       return NextResponse.json(
@@ -87,7 +90,7 @@ export async function POST(req: NextRequest) {
         quantity <= 0
       ) {
         return NextResponse.json(
-          { error: "订单中存在无效商品或数量" },
+          { error: "订单中存在无效商品" },
           { status: 400 }
         );
       }
@@ -99,37 +102,41 @@ export async function POST(req: NextRequest) {
         );
       }
 
+      const unitPrice = Number(product.price);
+
       orderItems.push({
         product_id: product.id,
         product_name: product.name,
         quantity,
-        unit_price: product.price,
-        subtotal: Number(product.price) * quantity,
+        unit_price: unitPrice,
+        line_total: unitPrice * quantity,
       });
     }
 
-    const calculatedTotal = orderItems.reduce(
-      (sum, item) => sum + item.subtotal,
+    const subtotal = orderItems.reduce(
+      (sum, item) => sum + item.line_total,
       0
     );
 
-    const { data: order, error: orderError } = await supabaseAdmin
-      .from("orders")
-      .insert({
-        customer_name: String(customer_name).trim(),
-        customer_phone: String(customer_phone).trim(),
-        delivery_address: String(delivery_address ?? "").trim(),
-        delivery_method,
-        total_amount: calculatedTotal,
-        status: "pending",
-      })
-      .select()
-      .single();
+    const { data: order, error: orderError } =
+      await supabaseAdmin
+        .from("orders")
+        .insert({
+          order_no: `JC-${Date.now()}`,
+          name: name.trim(),
+          phone: phone.trim(),
+          fulfillment_method,
+          delivery_address: (delivery_address ?? "").trim(),
+          subtotal,
+          status: "pending",
+        })
+        .select()
+        .single();
 
     if (orderError || !order) {
       console.error("Create order error:", orderError);
       return NextResponse.json(
-        { error: "创建订单失败" },
+        { error: "创建订单失败，请检查订单表字段" },
         { status: 500 }
       );
     }
@@ -144,7 +151,7 @@ export async function POST(req: NextRequest) {
       );
 
     if (itemsError) {
-      console.error("Create order items error:", itemsError);
+      console.error("Order items error:", itemsError);
 
       await supabaseAdmin
         .from("orders")
