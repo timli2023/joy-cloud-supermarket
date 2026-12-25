@@ -1,7 +1,7 @@
-```tsx
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+
 import { COOKIE_NAME, verifyAdminToken } from "@/lib/admin-auth";
 import ProductManager from "./ProductManager";
 import OrderManager from "./OrderManager";
@@ -60,11 +60,8 @@ export default async function DashboardPage() {
       </div>
 
       <OrderManager />
-
       <ProductManager />
-
       <CategoryManager />
     </main>
   );
 }
-```
