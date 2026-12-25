@@ -24,16 +24,22 @@ const statusNames: Record<string, string> = {
   cancelled: "已取消",
 };
 
+const deliveryNames: Record<string, string> = {
+  pending: "待发送",
+  sent: "已发送",
+  failed: "发送失败",
+};
+
 export default function NotificationsPage() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [filter, setFilter] = useState("all");
+  const [savingId, setSavingId] = useState<number | null>(null);
 
   async function loadNotifications() {
     try {
       setLoading(true);
-
       const res = await fetch("/api/admin/notifications");
       const data = await res.json();
 
@@ -48,6 +54,45 @@ export default function NotificationsPage() {
       setMessage("网络错误，无法读取通知");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function updateStatus(id: number, delivery_status: string) {
+    try {
+      setSavingId(id);
+      setMessage("");
+
+      const res = await fetch("/api/admin/notifications", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ id, delivery_status }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "更新通知状态失败");
+      }
+
+      setNotifications((previous) =>
+        previous.map((item) =>
+          item.id === id
+            ? { ...item, delivery_status }
+            : item
+        )
+      );
+
+      setMessage("通知状态更新成功");
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "更新失败"
+      );
+    } finally {
+      setSavingId(null);
     }
   }
 
@@ -71,6 +116,17 @@ export default function NotificationsPage() {
     boxShadow: "0 3px 12px rgba(20,80,45,0.05)",
   };
 
+  const buttonStyle = (background: string): React.CSSProperties => ({
+    padding: "9px 13px",
+    borderRadius: "7px",
+    border: "none",
+    background,
+    color: "#ffffff",
+    cursor: "pointer",
+    fontSize: "13px",
+    fontWeight: "bold",
+  });
+
   return (
     <main
       style={{
@@ -81,9 +137,7 @@ export default function NotificationsPage() {
       }}
     >
       <div style={{ maxWidth: "900px", margin: "0 auto" }}>
-        <h1 style={{ color: "#168044" }}>
-          订单通知管理
-        </h1>
+        <h1 style={{ color: "#168044" }}>订单通知管理</h1>
 
         <p style={{ color: "#668071" }}>
           JOY CLOUD SUPERMARKET · 通知记录
@@ -143,13 +197,13 @@ export default function NotificationsPage() {
         {loading && <p>正在加载通知...</p>}
 
         {message && (
-          <p style={{ color: "#b42318" }}>{message}</p>
+          <p style={{ color: "#168044", margin: "12px 0" }}>
+            {message}
+          </p>
         )}
 
-        {!loading && !message && filteredNotifications.length === 0 && (
-          <div style={cardStyle}>
-            暂无通知记录
-          </div>
+        {!loading && filteredNotifications.length === 0 && (
+          <div style={cardStyle}>暂无通知记录</div>
         )}
 
         {filteredNotifications.map((item) => (
@@ -175,20 +229,21 @@ export default function NotificationsPage() {
                   fontSize: "13px",
                 }}
               >
-                {item.delivery_status === "pending"
-                  ? "待发送"
-                  : item.delivery_status === "sent"
-                  ? "已发送"
-                  : item.delivery_status === "failed"
-                  ? "发送失败"
-                  : item.delivery_status}
+                {deliveryNames[item.delivery_status] || item.delivery_status}
               </span>
             </div>
 
             <p>顾客电话：{item.phone}</p>
             <p>订单状态：{statusNames[item.status] || item.status}</p>
 
-            <div style={{ background: "#f5faf6", padding: "12px", borderRadius: "8px", marginTop: "12px" }}>
+            <div
+              style={{
+                background: "#f5faf6",
+                padding: "12px",
+                borderRadius: "8px",
+                marginTop: "12px",
+              }}
+            >
               <p><strong>中文通知</strong></p>
               <p>{item.message_zh}</p>
 
@@ -206,6 +261,48 @@ export default function NotificationsPage() {
             <p style={{ color: "#789083", fontSize: "12px" }}>
               创建时间：{new Date(item.created_at).toLocaleString()}
             </p>
+
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "8px",
+                marginTop: "14px",
+              }}
+            >
+              <button
+                disabled={savingId === item.id}
+                onClick={() => updateStatus(item.id, "sent")}
+                style={{
+                  ...buttonStyle("#168044"),
+                  opacity: savingId === item.id ? 0.5 : 1,
+                }}
+              >
+                {savingId === item.id ? "处理中..." : "✓ 标记为已发送"}
+              </button>
+
+              <button
+                disabled={savingId === item.id}
+                onClick={() => updateStatus(item.id, "failed")}
+                style={{
+                  ...buttonStyle("#c2413b"),
+                  opacity: savingId === item.id ? 0.5 : 1,
+                }}
+              >
+                标记为发送失败
+              </button>
+
+              <button
+                disabled={savingId === item.id}
+                onClick={() => updateStatus(item.id, "pending")}
+                style={{
+                  ...buttonStyle("#648477"),
+                  opacity: savingId === item.id ? 0.5 : 1,
+                }}
+              >
+                重新设为待发送
+              </button>
+            </div>
           </article>
         ))}
       </div>
