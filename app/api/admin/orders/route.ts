@@ -80,6 +80,7 @@ export async function GET(req: NextRequest) {
 // 修改订单状态
 
 
+
 export async function PATCH(req: NextRequest) {
   try {
     if (!isAdmin(req)) {
@@ -111,7 +112,7 @@ export async function PATCH(req: NextRequest) {
       );
     }
 
-    // 调用数据库函数：更新订单状态并恢复库存
+    // 更新订单状态，并在取消时自动恢复库存
     const { data, error } = await supabaseAdmin.rpc(
       "update_order_status_with_stock",
       {
@@ -129,10 +130,81 @@ export async function PATCH(req: NextRequest) {
       );
     }
 
+    const order = data?.order;
+
+    if (!order) {
+      return NextResponse.json(
+        { error: "没有收到订单数据" },
+        { status: 500 }
+      );
+    }
+
+    // 三种语言的订单状态名称
+    const statusNames = {
+      pending: {
+        zh: "待确认",
+        en: "Pending",
+        ar: "قيد الانتظار",
+      },
+      confirmed: {
+        zh: "已确认",
+        en: "Confirmed",
+        ar: "تم التأكيد",
+      },
+      preparing: {
+        zh: "正在准备",
+        en: "Preparing",
+        ar: "قيد التجهيز",
+      },
+      completed: {
+        zh: "已完成",
+        en: "Completed",
+        ar: "مكتمل",
+      },
+      cancelled: {
+        zh: "已取消",
+        en: "Cancelled",
+        ar: "ملغي",
+      },
+    };
+
+    const names = statusNames[
+      status as keyof typeof statusNames
+    ];
+
+    // 生成三种语言的通知内容
+    const messageZh =
+      `您的订单 ${order.order_number} 状态已更新为：${names.zh}。`;
+
+    const messageEn =
+      `Your order ${order.order_number} status has been updated to: ${names.en}.`;
+
+    const messageAr =
+      `تم تحديث حالة طلبك ${order.order_number} إلى: ${names.ar}.`;
+
+    // 保存通知记录
+    const { error: notificationError } = await supabaseAdmin
+      .from("order_notifications")
+      .insert({
+        order_id: order.id,
+        order_number: order.order_number,
+        phone: order.phone,
+        status: status,
+        message_zh: messageZh,
+        message_en: messageEn,
+        message_ar: messageAr,
+        delivery_status: "pending",
+      });
+
+    if (notificationError) {
+      console.error("保存订单通知失败:", notificationError);
+    }
+
     return NextResponse.json({
       success: true,
-      order: data.order,
+      order,
       message: data.message,
+      notification_saved: !notificationError,
     });
 
   } catch (error) {
